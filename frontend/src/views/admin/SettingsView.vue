@@ -6068,6 +6068,62 @@
                     </div>
                   </div>
                 </div>
+                <div class="rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+                  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <label class="font-medium text-gray-900 dark:text-white">
+                        {{ t("admin.settings.payment.wechatMpFollowReward") }}
+                      </label>
+                      <p class="text-sm text-gray-500 dark:text-gray-400">
+                        {{ t("admin.settings.payment.wechatMpFollowRewardHint") }}
+                      </p>
+                    </div>
+                    <Toggle v-model="form.payment_wechat_mp_follow_reward_enabled" />
+                  </div>
+                  <div
+                    v-if="form.payment_wechat_mp_follow_reward_enabled"
+                    class="mt-4 grid gap-3 md:grid-cols-2"
+                  >
+                    <div>
+                      <label class="input-label">{{ t("admin.settings.payment.wechatMpRewardAmount") }}</label>
+                      <input
+                        v-model.number="form.payment_wechat_mp_follow_reward_amount"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        class="input"
+                        placeholder="1.00"
+                      />
+                    </div>
+                    <div>
+                      <label class="input-label">{{ t("admin.settings.payment.wechatMpAppId") }}</label>
+                      <input
+                        v-model="form.payment_wechat_mp_app_id"
+                        type="text"
+                        class="input"
+                        placeholder="wx..."
+                      />
+                    </div>
+                    <div>
+                      <label class="input-label">
+                        {{ t("admin.settings.payment.wechatMpAppSecret") }}
+                        <span v-if="form.payment_wechat_mp_app_secret_configured" class="ml-1 text-xs text-emerald-600 dark:text-emerald-400">
+                          {{ t("admin.settings.payment.secretConfigured") }}
+                        </span>
+                      </label>
+                      <input
+                        v-model="form.payment_wechat_mp_app_secret"
+                        type="password"
+                        class="input"
+                        :placeholder="t('admin.settings.payment.secretKeepPlaceholder')"
+                        autocomplete="new-password"
+                      />
+                    </div>
+                    <div class="md:col-span-2 rounded-lg border border-dashed border-emerald-200 bg-white/70 p-3 text-xs text-gray-600 dark:border-emerald-900/50 dark:bg-dark-800/60 dark:text-gray-300">
+                      {{ t("admin.settings.payment.wechatMpConfigHint") }}
+                    </div>
+                  </div>
+                </div>
                 <!-- Row 4: Enabled payment types (provider badges like sub2apipay) -->
                 <div>
                   <label class="input-label">{{
@@ -6978,6 +7034,7 @@ type SettingsForm = Omit<
   google_oauth_client_secret: string;
   force_email_on_third_party_signup: boolean;
   openai_advanced_scheduler_enabled: boolean;
+  payment_wechat_mp_app_secret: string;
   // 系统全局平台限额 map；form 内始终归一化为全 4 平台对象（模板非空绑定依赖此不变量）
   default_platform_quotas: DefaultPlatformQuotasMap;
 };
@@ -7036,6 +7093,11 @@ const form = reactive<SettingsForm>({
   payment_cancel_rate_limit_unit: "day",
   payment_cancel_rate_limit_window_mode: "rolling",
   payment_alipay_force_qrcode: false,
+  payment_wechat_mp_follow_reward_enabled: false,
+  payment_wechat_mp_follow_reward_amount: 0,
+  payment_wechat_mp_app_id: "",
+  payment_wechat_mp_app_secret: "",
+  payment_wechat_mp_app_secret_configured: false,
   table_default_page_size: tablePageSizeDefault,
   table_page_size_options: [10, 20, 50, 100],
   custom_menu_items: [] as Array<{
@@ -8310,6 +8372,13 @@ async function saveSettings() {
       payment_cancel_rate_limit_window_mode:
         form.payment_cancel_rate_limit_window_mode,
       payment_alipay_force_qrcode: form.payment_alipay_force_qrcode,
+      payment_wechat_mp_follow_reward_enabled:
+        form.payment_wechat_mp_follow_reward_enabled,
+      payment_wechat_mp_follow_reward_amount:
+        Number(form.payment_wechat_mp_follow_reward_amount) || 0,
+      payment_wechat_mp_app_id: form.payment_wechat_mp_app_id,
+      payment_wechat_mp_app_secret:
+        form.payment_wechat_mp_app_secret || undefined,
       openai_advanced_scheduler_enabled: form.openai_advanced_scheduler_enabled,
       // 余额、订阅到期与账号限额通知
       balance_low_notify_enabled: form.balance_low_notify_enabled,

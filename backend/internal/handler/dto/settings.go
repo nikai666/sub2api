@@ -226,6 +226,12 @@ type SystemSettings struct {
 	// Force Alipay mobile clients to use QR code payment instead of mobile redirect
 	PaymentAlipayForceQRCode bool `json:"payment_alipay_force_qrcode"`
 
+	PaymentWeChatMPFollowRewardEnabled bool    `json:"payment_wechat_mp_follow_reward_enabled"`
+	PaymentWeChatMPFollowRewardAmount  float64 `json:"payment_wechat_mp_follow_reward_amount"`
+	PaymentWeChatMPAppID               string  `json:"payment_wechat_mp_app_id"`
+	PaymentWeChatMPAppSecretConfigured bool    `json:"payment_wechat_mp_app_secret_configured"`
+	PaymentWeChatMPTokenConfigured     bool    `json:"payment_wechat_mp_token_configured"`
+
 	// 余额、订阅到期与账号限额通知
 	BalanceLowNotifyEnabled         bool               `json:"balance_low_notify_enabled"`
 	BalanceLowNotifyThreshold       float64            `json:"balance_low_notify_threshold"`

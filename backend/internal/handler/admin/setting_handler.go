@@ -290,6 +290,11 @@ func (h *SettingHandler) GetSettings(c *gin.Context) {
 		PaymentCancelRateLimitUnit:             paymentCfg.CancelRateLimitUnit,
 		PaymentCancelRateLimitMode:             paymentCfg.CancelRateLimitMode,
 		PaymentAlipayForceQRCode:               paymentCfg.AlipayForceQRCode,
+		PaymentWeChatMPFollowRewardEnabled:     paymentCfg.WeChatMPFollowRewardEnabled,
+		PaymentWeChatMPFollowRewardAmount:      paymentCfg.WeChatMPFollowRewardAmount,
+		PaymentWeChatMPAppID:                   paymentCfg.WeChatMPAppID,
+		PaymentWeChatMPAppSecretConfigured:     paymentCfg.WeChatMPAppSecretConfigured,
+		PaymentWeChatMPTokenConfigured:         paymentCfg.WeChatMPTokenConfigured,
 
 		ChannelMonitorEnabled:                settings.ChannelMonitorEnabled,
 		ChannelMonitorDefaultIntervalSeconds: settings.ChannelMonitorDefaultIntervalSeconds,
@@ -630,6 +635,12 @@ type UpdateSettingsRequest struct {
 
 	// Force Alipay mobile clients to use QR code payment instead of mobile redirect
 	PaymentAlipayForceQRCode *bool `json:"payment_alipay_force_qrcode"`
+
+	PaymentWeChatMPFollowRewardEnabled *bool    `json:"payment_wechat_mp_follow_reward_enabled"`
+	PaymentWeChatMPFollowRewardAmount  *float64 `json:"payment_wechat_mp_follow_reward_amount"`
+	PaymentWeChatMPAppID               *string  `json:"payment_wechat_mp_app_id"`
+	PaymentWeChatMPAppSecret           *string  `json:"payment_wechat_mp_app_secret"`
+	PaymentWeChatMPToken               *string  `json:"payment_wechat_mp_token"`
 
 	// Channel Monitor feature switch
 	ChannelMonitorEnabled                *bool `json:"channel_monitor_enabled"`
@@ -1859,7 +1870,12 @@ func (h *SettingHandler) UpdateSettings(c *gin.Context) {
 			CancelRateLimitWindow:     req.PaymentCancelRateLimitWindow,
 			CancelRateLimitUnit:       req.PaymentCancelRateLimitUnit,
 			CancelRateLimitMode:       req.PaymentCancelRateLimitMode,
-			AlipayForceQRCode:         req.PaymentAlipayForceQRCode,
+			AlipayForceQRCode:             req.PaymentAlipayForceQRCode,
+			WeChatMPFollowRewardEnabled:   req.PaymentWeChatMPFollowRewardEnabled,
+			WeChatMPFollowRewardAmount:    req.PaymentWeChatMPFollowRewardAmount,
+			WeChatMPAppID:                 req.PaymentWeChatMPAppID,
+			WeChatMPAppSecret:             req.PaymentWeChatMPAppSecret,
+			WeChatMPToken:                 req.PaymentWeChatMPToken,
 		}
 		if err := h.paymentConfigService.UpdatePaymentConfig(c.Request.Context(), paymentReq); err != nil {
 			response.ErrorFrom(c, err)
@@ -2072,6 +2088,11 @@ func (h *SettingHandler) UpdateSettings(c *gin.Context) {
 		PaymentCancelRateLimitUnit:             updatedPaymentCfg.CancelRateLimitUnit,
 		PaymentCancelRateLimitMode:             updatedPaymentCfg.CancelRateLimitMode,
 		PaymentAlipayForceQRCode:               updatedPaymentCfg.AlipayForceQRCode,
+		PaymentWeChatMPFollowRewardEnabled:     updatedPaymentCfg.WeChatMPFollowRewardEnabled,
+		PaymentWeChatMPFollowRewardAmount:      updatedPaymentCfg.WeChatMPFollowRewardAmount,
+		PaymentWeChatMPAppID:                   updatedPaymentCfg.WeChatMPAppID,
+		PaymentWeChatMPAppSecretConfigured:     updatedPaymentCfg.WeChatMPAppSecretConfigured,
+		PaymentWeChatMPTokenConfigured:         updatedPaymentCfg.WeChatMPTokenConfigured,
 
 		ChannelMonitorEnabled:                updatedSettings.ChannelMonitorEnabled,
 		ChannelMonitorDefaultIntervalSeconds: updatedSettings.ChannelMonitorDefaultIntervalSeconds,
@@ -2121,7 +2142,9 @@ func hasPaymentFields(req UpdateSettingsRequest) bool {
 		req.PaymentHelpText != nil || req.PaymentCancelRateLimitEnabled != nil ||
 		req.PaymentCancelRateLimitMax != nil || req.PaymentCancelRateLimitWindow != nil ||
 		req.PaymentCancelRateLimitUnit != nil || req.PaymentCancelRateLimitMode != nil ||
-		req.PaymentAlipayForceQRCode != nil
+		req.PaymentAlipayForceQRCode != nil || req.PaymentWeChatMPFollowRewardEnabled != nil ||
+		req.PaymentWeChatMPFollowRewardAmount != nil || req.PaymentWeChatMPAppID != nil ||
+		req.PaymentWeChatMPAppSecret != nil || req.PaymentWeChatMPToken != nil
 }
 
 func (h *SettingHandler) auditSettingsUpdate(c *gin.Context, before *service.SystemSettings, after *service.SystemSettings, beforeAuthSourceDefaults *service.AuthSourceDefaultSettings, afterAuthSourceDefaults *service.AuthSourceDefaultSettings, req UpdateSettingsRequest) {

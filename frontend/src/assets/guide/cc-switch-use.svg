@@ -1,0 +1,19 @@
+<svg width="960" height="560" viewBox="0 0 960 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="560" rx="28" fill="#F8FAFC"/>
+  <rect x="96" y="70" width="768" height="420" rx="26" fill="white" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="146" y="132" fill="#111827" font-family="Arial, sans-serif" font-size="30" font-weight="700">重启对应软件后使用</text>
+  <text x="146" y="170" fill="#6B7280" font-family="Arial, sans-serif" font-size="20">启用 API 后，重启页面提示的软件，让新配置生效。</text>
+
+  <rect x="146" y="224" width="668" height="156" rx="22" fill="#0F172A"/>
+  <rect x="146" y="224" width="668" height="54" rx="22" fill="#1E293B"/>
+  <circle cx="184" cy="251" r="7" fill="#F87171"/>
+  <circle cx="208" cy="251" r="7" fill="#FBBF24"/>
+  <circle cx="232" cy="251" r="7" fill="#34D399"/>
+  <text x="176" y="320" fill="#5EEAD4" font-family="Consolas, monospace" font-size="24">$ restart your coding app</text>
+  <text x="176" y="354" fill="#CBD5E1" font-family="Consolas, monospace" font-size="20">CC Switch provider loaded after restart</text>
+
+  <path d="M506 414C564 382 620 356 690 346" stroke="#22C55E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M690 346L658 339L672 369Z" fill="#22C55E"/>
+  <rect x="146" y="406" width="438" height="58" rx="16" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="176" y="442" fill="#047857" font-family="Arial, sans-serif" font-size="20" font-weight="700">回到客户端后选择刚导入的服务</text>
+</svg>

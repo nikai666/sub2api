@@ -2,6 +2,7 @@ package handler
 
 import (
 	"fmt"
+	"net/http"
 	"strconv"
 	"strings"
 	"time"
@@ -19,17 +20,19 @@ import (
 
 // PaymentHandler handles user-facing payment requests.
 type PaymentHandler struct {
-	channelService *service.ChannelService
-	paymentService *service.PaymentService
-	configService  *service.PaymentConfigService
+	channelService      *service.ChannelService
+	paymentService      *service.PaymentService
+	configService       *service.PaymentConfigService
+	wechatRewardService *service.WeChatMPFollowRewardService
 }
 
 // NewPaymentHandler creates a new PaymentHandler.
-func NewPaymentHandler(paymentService *service.PaymentService, configService *service.PaymentConfigService, channelService *service.ChannelService) *PaymentHandler {
+func NewPaymentHandler(paymentService *service.PaymentService, configService *service.PaymentConfigService, channelService *service.ChannelService, wechatRewardService *service.WeChatMPFollowRewardService) *PaymentHandler {
 	return &PaymentHandler{
-		channelService: channelService,
-		paymentService: paymentService,
-		configService:  configService,
+		channelService:      channelService,
+		paymentService:      paymentService,
+		configService:       configService,
+		wechatRewardService: wechatRewardService,
 	}
 }
 
@@ -130,6 +133,15 @@ func (h *PaymentHandler) GetCheckoutInfo(c *gin.Context) {
 		})
 	}
 
+	var wechatReward *service.WeChatMPFollowRewardStatus
+	if h.wechatRewardService != nil && service.IsWeChatMPFollowRewardVisible(cfg) {
+		if subject, ok := middleware2.GetAuthSubjectFromContext(c); ok {
+			if status, statusErr := h.wechatRewardService.GetStatus(ctx, subject.UserID); statusErr == nil {
+				wechatReward = status
+			}
+		}
+	}
+
 	response.Success(c, checkoutInfoResponse{
 		Methods:                   limitsResp.Methods,
 		GlobalMin:                 limitsResp.GlobalMin,
@@ -142,6 +154,7 @@ func (h *PaymentHandler) GetCheckoutInfo(c *gin.Context) {
 		HelpImageURL:              cfg.HelpImageURL,
 		StripePublishableKey:      cfg.StripePublishableKey,
 		AlipayForceQRCode:         cfg.AlipayForceQRCode,
+		WeChatMPFollowReward:      wechatReward,
 	})
 }
 
@@ -157,6 +170,7 @@ type checkoutInfoResponse struct {
 	HelpImageURL              string                          `json:"help_image_url"`
 	StripePublishableKey      string                          `json:"stripe_publishable_key"`
 	AlipayForceQRCode         bool                            `json:"alipay_force_qrcode"`
+	WeChatMPFollowReward      *service.WeChatMPFollowRewardStatus `json:"wechat_mp_follow_reward,omitempty"`
 }
 
 type checkoutPlan struct {
@@ -535,6 +549,109 @@ func (h *PaymentHandler) ResolveOrderPublicByResumeToken(c *gin.Context) {
 		return
 	}
 	response.Success(c, buildPublicOrderResult(order))
+}
+
+// GetWeChatMPFollowRewardStatus returns current user's official-account reward status.
+// GET /api/v1/payment/wechat-mp/follow-reward/status
+func (h *PaymentHandler) GetWeChatMPFollowRewardStatus(c *gin.Context) {
+	if h.wechatRewardService == nil {
+		response.NotFound(c, "WeChat official account reward is not configured")
+		return
+	}
+	subject, ok := requireAuth(c)
+	if !ok {
+		return
+	}
+	status, err := h.wechatRewardService.GetStatus(c.Request.Context(), subject.UserID)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, status)
+}
+
+// CreateWeChatMPFollowRewardQRCode creates a per-user follow QR code.
+// POST /api/v1/payment/wechat-mp/follow-reward/qrcode
+func (h *PaymentHandler) CreateWeChatMPFollowRewardQRCode(c *gin.Context) {
+	if h.wechatRewardService == nil {
+		response.NotFound(c, "WeChat official account reward is not configured")
+		return
+	}
+	subject, ok := requireAuth(c)
+	if !ok {
+		return
+	}
+	qrcode, err := h.wechatRewardService.CreateQRCode(c.Request.Context(), subject.UserID)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, qrcode)
+}
+
+// ClaimWeChatMPFollowReward checks the bound WeChat account and grants the reward.
+// POST /api/v1/payment/wechat-mp/follow-reward/claim
+func (h *PaymentHandler) ClaimWeChatMPFollowReward(c *gin.Context) {
+	if h.wechatRewardService == nil {
+		response.NotFound(c, "WeChat official account reward is not configured")
+		return
+	}
+	subject, ok := requireAuth(c)
+	if !ok {
+		return
+	}
+	status, err := h.wechatRewardService.ClaimFollowReward(c.Request.Context(), subject.UserID)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, status)
+}
+
+// VerifyWeChatMPFollowRewardCallback handles the WeChat server URL verification.
+// GET /api/v1/payment/wechat-mp/callback
+func (h *PaymentHandler) VerifyWeChatMPFollowRewardCallback(c *gin.Context) {
+	if h.wechatRewardService == nil {
+		c.String(http.StatusNotFound, "not configured")
+		return
+	}
+	echostr, err := h.wechatRewardService.VerifyCallback(
+		c.Request.Context(),
+		c.Query("signature"),
+		c.Query("timestamp"),
+		c.Query("nonce"),
+		c.Query("echostr"),
+	)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	c.String(http.StatusOK, echostr)
+}
+
+// HandleWeChatMPFollowRewardCallback handles official-account subscribe/scan events.
+// POST /api/v1/payment/wechat-mp/callback
+func (h *PaymentHandler) HandleWeChatMPFollowRewardCallback(c *gin.Context) {
+	if h.wechatRewardService == nil {
+		c.String(http.StatusNotFound, "not configured")
+		return
+	}
+	body, err := c.GetRawData()
+	if err != nil {
+		response.BadRequest(c, "failed to read callback body")
+		return
+	}
+	if err := h.wechatRewardService.HandleCallback(
+		c.Request.Context(),
+		c.Query("signature"),
+		c.Query("timestamp"),
+		c.Query("nonce"),
+		body,
+	); err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	c.String(http.StatusOK, "success")
 }
 
 // requireAuth extracts the authenticated subject from the context.

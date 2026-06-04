@@ -1,0 +1,30 @@
+<svg width="960" height="560" viewBox="0 0 960 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="560" rx="28" fill="#F8FAFC"/>
+  <rect x="28" y="34" width="904" height="492" rx="18" fill="white" stroke="#DDE3EA"/>
+  <rect x="28" y="34" width="180" height="492" rx="18" fill="#F7F7F8"/>
+  <text x="76" y="92" fill="#111827" font-family="Arial, sans-serif" font-size="22" font-weight="700">模型服务</text>
+  <rect x="228" y="64" width="244" height="54" rx="14" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="260" y="99" fill="#9CA3AF" font-family="Arial, sans-serif" font-size="20">搜索模型平台...</text>
+  <rect x="242" y="160" width="236" height="54" rx="14" fill="#F3F4F6" stroke="#D1D5DB"/>
+  <circle cx="282" cy="187" r="20" fill="url(#logo)"/>
+  <text x="318" y="195" fill="#111827" font-family="Arial, sans-serif" font-size="22" font-weight="700">New API</text>
+  <text x="516" y="94" fill="#111827" font-family="Arial, sans-serif" font-size="24" font-weight="700">New API</text>
+  <text x="516" y="170" fill="#111827" font-family="Arial, sans-serif" font-size="24" font-weight="700">API 密钥</text>
+  <rect x="516" y="198" width="420" height="48" rx="10" fill="white" stroke="#DDE3EA"/>
+  <rect x="540" y="218" width="306" height="10" rx="5" fill="#111827"/>
+  <text x="516" y="326" fill="#111827" font-family="Arial, sans-serif" font-size="24" font-weight="700">模型</text>
+  <rect x="516" y="356" width="188" height="52" rx="12" fill="white" stroke="#DDE3EA"/>
+  <text x="558" y="389" fill="#111827" font-family="Arial, sans-serif" font-size="20">获取模型列表</text>
+  <text x="716" y="390" fill="#111827" font-family="Arial, sans-serif" font-size="32">+</text>
+  <path d="M520 440 C548 410 572 392 604 384" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+  <path d="M604 384 L576 377 L591 405 Z" fill="#EF4444"/>
+  <rect x="516" y="430" width="252" height="22" rx="11" fill="#E5E7EB"/>
+  <text x="780" y="449" fill="#2563EB" font-family="Arial, sans-serif" font-size="18">New API 文档</text>
+  <defs>
+    <linearGradient id="logo" x1="262" y1="167" x2="302" y2="207" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA"/>
+      <stop offset="0.5" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+  </defs>
+</svg>

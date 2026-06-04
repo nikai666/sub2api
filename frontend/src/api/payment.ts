@@ -12,7 +12,9 @@ import type {
   CheckoutInfoResponse,
   CreateOrderRequest,
   CreateOrderResult,
-  PaymentOrder
+  PaymentOrder,
+  WeChatMPFollowRewardQRCode,
+  WeChatMPFollowRewardStatus
 } from '@/types/payment'
 import type { BasePaginationResponse } from '@/types'
 
@@ -35,6 +37,21 @@ export const paymentAPI = {
   /** Get all checkout page data in a single call */
   getCheckoutInfo() {
     return apiClient.get<CheckoutInfoResponse>('/payment/checkout-info')
+  },
+
+  /** Get current user's WeChat official-account follow reward status */
+  getWechatMpFollowRewardStatus() {
+    return apiClient.get<WeChatMPFollowRewardStatus>('/payment/wechat-mp/follow-reward/status')
+  },
+
+  /** Create current user's WeChat official-account follow reward QR code */
+  createWechatMpFollowRewardQr() {
+    return apiClient.post<WeChatMPFollowRewardQRCode>('/payment/wechat-mp/follow-reward/qrcode')
+  },
+
+  /** Claim current user's WeChat official-account follow reward after following */
+  claimWechatMpFollowReward() {
+    return apiClient.post<WeChatMPFollowRewardStatus>('/payment/wechat-mp/follow-reward/claim')
   },
 
   /** Get payment method limits and fee rates */

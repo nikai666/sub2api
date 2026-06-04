@@ -10,6 +10,7 @@ func TestIsCodexCLIRequest(t *testing.T) {
 	}{
 		{name: "codex_cli_rs 前缀", ua: "codex_cli_rs/0.1.0", want: true},
 		{name: "codex_vscode 前缀", ua: "codex_vscode/1.2.3", want: true},
+		{name: "codex-tui 前缀", ua: "codex-tui/0.133.0", want: true},
 		{name: "大小写混合", ua: "Codex_CLI_Rs/0.1.0", want: true},
 		{name: "复合 UA 包含 codex", ua: "Mozilla/5.0 codex_cli_rs/0.1.0", want: true},
 		{name: "空白包裹", ua: "  codex_vscode/1.2.3  ", want: true},
@@ -35,6 +36,7 @@ func TestIsCodexOfficialClientRequest(t *testing.T) {
 	}{
 		{name: "codex_cli_rs 前缀", ua: "codex_cli_rs/0.98.0", want: true},
 		{name: "codex_vscode 前缀", ua: "codex_vscode/1.0.0", want: true},
+		{name: "codex-tui 前缀", ua: "codex-tui/0.133.0", want: true},
 		{name: "codex_app 前缀", ua: "codex_app/0.1.0", want: true},
 		{name: "codex_chatgpt_desktop 前缀", ua: "codex_chatgpt_desktop/1.0.0", want: true},
 		{name: "codex_atlas 前缀", ua: "codex_atlas/1.0.0", want: true},
@@ -95,6 +97,7 @@ func TestIsCodexOfficialClientByHeaders(t *testing.T) {
 	}{
 		{name: "仅 originator 命中 desktop", originator: "Codex Desktop", want: true},
 		{name: "仅 originator 命中 vscode", originator: "codex_vscode", want: true},
+		{name: "仅 ua 命中 codex-tui", ua: "codex-tui/0.133.0 (Windows 10.0.26200; x86_64) unknown (codex-tui; 0.133.0)", want: true},
 		{name: "仅 ua 命中 desktop", ua: "Codex Desktop/1.2.3", want: true},
 		{name: "ua 与 originator 都未命中", ua: "curl/8.0.1", originator: "my_client", want: false},
 	}

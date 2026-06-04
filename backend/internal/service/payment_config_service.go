@@ -35,6 +35,12 @@ const (
 	SettingCancelWindowUnit    = "CANCEL_RATE_LIMIT_UNIT"
 	SettingCancelWindowMode    = "CANCEL_RATE_LIMIT_WINDOW_MODE"
 	SettingAlipayForceQRCode   = "ALIPAY_FORCE_QRCODE"
+
+	SettingWeChatMPFollowRewardEnabled = "WECHAT_MP_FOLLOW_REWARD_ENABLED"
+	SettingWeChatMPFollowRewardAmount  = "WECHAT_MP_FOLLOW_REWARD_AMOUNT"
+	SettingWeChatMPAppID               = "WECHAT_MP_APP_ID"
+	SettingWeChatMPAppSecret           = "WECHAT_MP_APP_SECRET"
+	SettingWeChatMPToken               = "WECHAT_MP_TOKEN"
 )
 
 // Default values for payment configuration settings.
@@ -71,6 +77,15 @@ type PaymentConfig struct {
 
 	// Force Alipay mobile users to use QR code instead of mobile redirect
 	AlipayForceQRCode bool `json:"alipay_force_qrcode"`
+
+	// WeChat official account follow reward settings.
+	WeChatMPFollowRewardEnabled bool    `json:"wechat_mp_follow_reward_enabled"`
+	WeChatMPFollowRewardAmount  float64 `json:"wechat_mp_follow_reward_amount"`
+	WeChatMPAppID               string  `json:"wechat_mp_app_id,omitempty"`
+	WeChatMPAppSecret           string  `json:"-"`
+	WeChatMPAppSecretConfigured bool    `json:"wechat_mp_app_secret_configured"`
+	WeChatMPToken               string  `json:"-"`
+	WeChatMPTokenConfigured     bool    `json:"wechat_mp_token_configured"`
 }
 
 // UpdatePaymentConfigRequest contains fields to update payment configuration.
@@ -100,6 +115,12 @@ type UpdatePaymentConfigRequest struct {
 
 	// Force Alipay mobile users to use QR code instead of mobile redirect
 	AlipayForceQRCode *bool `json:"alipay_force_qrcode"`
+
+	WeChatMPFollowRewardEnabled *bool    `json:"wechat_mp_follow_reward_enabled"`
+	WeChatMPFollowRewardAmount  *float64 `json:"wechat_mp_follow_reward_amount"`
+	WeChatMPAppID               *string  `json:"wechat_mp_app_id"`
+	WeChatMPAppSecret           *string  `json:"wechat_mp_app_secret"`
+	WeChatMPToken               *string  `json:"wechat_mp_token"`
 
 	VisibleMethodAlipaySource  *string `json:"payment_visible_method_alipay_source"`
 	VisibleMethodWxpaySource   *string `json:"payment_visible_method_wxpay_source"`
@@ -210,6 +231,9 @@ func (s *PaymentConfigService) GetPaymentConfig(ctx context.Context) (*PaymentCo
 		SettingCancelRateLimitOn, SettingCancelRateLimitMax,
 		SettingCancelWindowSize, SettingCancelWindowUnit, SettingCancelWindowMode,
 		SettingAlipayForceQRCode,
+		SettingWeChatMPFollowRewardEnabled, SettingWeChatMPFollowRewardAmount,
+		SettingWeChatMPAppID, SettingWeChatMPAppSecret, SettingWeChatMPToken,
+		SettingKeyWeChatConnectMPAppID, SettingKeyWeChatConnectMPAppSecret,
 		SettingPaymentVisibleMethodAlipayEnabled, SettingPaymentVisibleMethodAlipaySource,
 		SettingPaymentVisibleMethodWxpayEnabled, SettingPaymentVisibleMethodWxpaySource,
 	}
@@ -224,6 +248,15 @@ func (s *PaymentConfigService) GetPaymentConfig(ctx context.Context) (*PaymentCo
 }
 
 func (s *PaymentConfigService) parsePaymentConfig(vals map[string]string) *PaymentConfig {
+	wechatMPAppID := strings.TrimSpace(vals[SettingWeChatMPAppID])
+	if wechatMPAppID == "" {
+		wechatMPAppID = strings.TrimSpace(vals[SettingKeyWeChatConnectMPAppID])
+	}
+	wechatMPAppSecret := strings.TrimSpace(vals[SettingWeChatMPAppSecret])
+	if wechatMPAppSecret == "" {
+		wechatMPAppSecret = strings.TrimSpace(vals[SettingKeyWeChatConnectMPAppSecret])
+	}
+
 	cfg := &PaymentConfig{
 		Enabled:                   vals[SettingPaymentEnabled] == "true",
 		MinAmount:                 pcParseFloat(vals[SettingMinRechargeAmount], 1),
@@ -247,7 +280,15 @@ func (s *PaymentConfigService) parsePaymentConfig(vals map[string]string) *Payme
 		CancelRateLimitMode:    vals[SettingCancelWindowMode],
 
 		AlipayForceQRCode: vals[SettingAlipayForceQRCode] == "true",
+
+		WeChatMPFollowRewardEnabled: vals[SettingWeChatMPFollowRewardEnabled] == "true",
+		WeChatMPFollowRewardAmount:  pcParseFloat(vals[SettingWeChatMPFollowRewardAmount], 0),
+		WeChatMPAppID:               wechatMPAppID,
+		WeChatMPAppSecret:           wechatMPAppSecret,
+		WeChatMPToken:               strings.TrimSpace(vals[SettingWeChatMPToken]),
 	}
+	cfg.WeChatMPAppSecretConfigured = cfg.WeChatMPAppSecret != ""
+	cfg.WeChatMPTokenConfigured = cfg.WeChatMPToken != ""
 	if cfg.LoadBalanceStrategy == "" {
 		cfg.LoadBalanceStrategy = payment.DefaultLoadBalanceStrategy
 	}
@@ -304,6 +345,12 @@ func (s *PaymentConfigService) UpdatePaymentConfig(ctx context.Context, req Upda
 			return infraerrors.BadRequest("INVALID_RECHARGE_FEE_RATE", "recharge fee rate allows at most 2 decimal places")
 		}
 	}
+	if req.WeChatMPFollowRewardAmount != nil {
+		v := *req.WeChatMPFollowRewardAmount
+		if math.IsNaN(v) || math.IsInf(v, 0) || v < 0 {
+			return infraerrors.BadRequest("INVALID_WECHAT_MP_FOLLOW_REWARD_AMOUNT", "wechat follow reward amount must be non-negative")
+		}
+	}
 	m := map[string]string{
 		SettingPaymentEnabled:                    formatBoolOrEmpty(req.Enabled),
 		SettingMinRechargeAmount:                 formatPositiveFloat(req.MinAmount),
@@ -325,10 +372,19 @@ func (s *PaymentConfigService) UpdatePaymentConfig(ctx context.Context, req Upda
 		SettingCancelWindowUnit:                  derefStr(req.CancelRateLimitUnit),
 		SettingCancelWindowMode:                  derefStr(req.CancelRateLimitMode),
 		SettingAlipayForceQRCode:                 formatBoolOrEmpty(req.AlipayForceQRCode),
+		SettingWeChatMPFollowRewardEnabled:       formatBoolOrEmpty(req.WeChatMPFollowRewardEnabled),
+		SettingWeChatMPFollowRewardAmount:        formatNonNegativeFloat(req.WeChatMPFollowRewardAmount),
+		SettingWeChatMPAppID:                     derefStr(req.WeChatMPAppID),
 		SettingPaymentVisibleMethodAlipaySource:  derefStr(req.VisibleMethodAlipaySource),
 		SettingPaymentVisibleMethodWxpaySource:   derefStr(req.VisibleMethodWxpaySource),
 		SettingPaymentVisibleMethodAlipayEnabled: formatBoolOrEmpty(req.VisibleMethodAlipayEnabled),
 		SettingPaymentVisibleMethodWxpayEnabled:  formatBoolOrEmpty(req.VisibleMethodWxpayEnabled),
+	}
+	if req.WeChatMPAppSecret != nil && strings.TrimSpace(*req.WeChatMPAppSecret) != "" {
+		m[SettingWeChatMPAppSecret] = strings.TrimSpace(*req.WeChatMPAppSecret)
+	}
+	if req.WeChatMPToken != nil && strings.TrimSpace(*req.WeChatMPToken) != "" {
+		m[SettingWeChatMPToken] = strings.TrimSpace(*req.WeChatMPToken)
 	}
 	if req.EnabledTypes != nil {
 		m[SettingEnabledPaymentTypes] = strings.Join(req.EnabledTypes, ",")

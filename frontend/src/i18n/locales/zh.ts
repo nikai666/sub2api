@@ -10,6 +10,96 @@ export default {
     login: '登录',
     getStarted: '立即开始',
     goToDashboard: '进入控制台',
+    hero: {
+      eyebrow: '中转 API + 客户端一键导入',
+      titlePrefix: '把 AI 模型接入变成',
+      titleHighlight: '一步完成',
+      description: '{siteName} 帮你把 API Key、教程、客户端导入和用量管理放在一个地方，新手也能快速接入 Cherry Studio、CC Switch、Codex 等常用工具。',
+      primaryGuest: '免费注册开始使用',
+      primaryAuthed: '去创建 API Key',
+      secondary: '查看详细教程',
+      usageQuery: '查询 Key 用量'
+    },
+    metrics: {
+      importValue: '1-Click',
+      importLabel: '一键导入客户端',
+      guideValue: 'Step by Step',
+      guideLabel: '内置新手教程',
+      offerValue: 'Promo',
+      offerLabel: '优惠码与活动'
+    },
+    importPanel: {
+      eyebrow: 'Quick Import',
+      title: '创建 Key 后直接导入',
+      ready: 'Ready to import',
+      cherryScene: '聊天客户端',
+      cherryDescription: '适合日常对话、知识整理、多模型切换，创建 Key 后可直接唤起导入。',
+      ccScene: '编程工具',
+      ccDescription: '适合 Codex、Claude Code、Gemini CLI、OpenCode 等开发场景统一切换。',
+      offerTitle: '新手更容易上手',
+      offerDescription: '下载、创建密钥、导入、获取模型列表都有分步指引，优惠码和活动入口也会集中展示。'
+    },
+    highlights: {
+      import: {
+        title: '一键跳转导入',
+        description: '支持 Cherry Studio 和 CC Switch 深链导入，减少复制 Base URL、API Key 的出错概率。'
+      },
+      guide: {
+        title: '教程更详细',
+        description: '普通用户首次进入会看到分步教程，什么时候该下载、创建 Key、添加模型都会说明。'
+      },
+      price: {
+        title: '价格更透明',
+        description: '按量计费，分组倍率清晰展示，用多少扣多少，适合轻量用户和团队成员分配。'
+      },
+      offer: {
+        title: '优惠活动多',
+        description: '支持优惠码、兑换码、订阅套餐和活动入口，方便做新客福利和周期性促销。'
+      }
+    },
+    workflow: {
+      badge: '三步接入',
+      title: '不用研究复杂配置，跟着流程走就能用',
+      description: '首页负责讲清楚价值，登录后由使用说明继续带用户完成下载、创建 API Key、导入客户端和模型选择。',
+      button: '现在开始配置',
+      steps: {
+        download: {
+          title: '下载客户端',
+          description: '聊天用户推荐 Cherry Studio，编程用户推荐 CC Switch，并提示不同系统下载方式。'
+        },
+        key: {
+          title: '创建 API Key',
+          description: 'Key 是访问凭证，可选择不同分组和额度，让用户知道倍率越大成本越高。'
+        },
+        import: {
+          title: '一键导入使用',
+          description: '生成 Key 后直接唤起对应客户端，再按教程获取模型列表或重启工具即可使用。'
+        }
+      }
+    },
+    clients: {
+      eyebrow: 'Client Ready',
+      title: '按使用场景选择客户端',
+      description: '不强迫用户理解复杂 API 概念，先按“聊天”和“编程”分流，再给出对应客户端和导入教程。',
+      cherry: {
+        subtitle: '面向聊天与多模型工作流',
+        points: {
+          chat: '适合日常聊天、翻译、写作和知识库问答。',
+          models: '导入后可获取模型列表，自行添加常用模型。',
+          import: '支持一键导入当前站点 API Key，降低手动配置门槛。'
+        },
+        action: '创建 Cherry Studio Key'
+      },
+      cc: {
+        subtitle: '面向 Codex / Claude Code / Gemini CLI',
+        points: {
+          codex: '一个工具管理多类编程客户端订阅，适合开发者切换使用。',
+          routing: '根据分组判断导入目标，OpenAI、Gemini、Claude Code 场景更清楚。',
+          import: '支持 ccswitch:// 一键导入，后续按教程重启对应客户端。'
+        },
+        action: '创建 CC Switch Key'
+      }
+    },
     // 新增：面向用户的价值主张
     heroSubtitle: '一个密钥，畅用多个 AI 模型',
     heroDescription: '无需管理多个订阅账号，一站式接入 Claude、GPT、Gemini 等主流 AI 服务',
@@ -104,6 +194,13 @@ export default {
       title: '准备好开始了吗？',
       description: '注册即可获得免费试用额度，体验一站式 AI 服务',
       button: '免费注册'
+    },
+    finalCta: {
+      badge: '限时活动与优惠码可在站内配置',
+      title: '让用户从首页就知道：这里更好接入，也更省心',
+      description: '突出客户端一键导入、详细教程、透明计费和优惠活动，把普通用户最关心的操作路径前置展示。',
+      guestButton: '注册并领取教程',
+      authedButton: '去创建并导入'
     },
     footer: {
       allRightsReserved: '保留所有权利。'
@@ -673,6 +770,107 @@ export default {
     subscription: '订阅'
   },
 
+  usageGuide: {
+    entry: '使用说明',
+    title: '使用说明',
+    subtitle: '从创建凭证到绑定客户端',
+    recommended: '推荐工具',
+    openDownloadPage: '打开下载页',
+    installedContinue: '我已安装，继续',
+    next: '下一步',
+    download: '下载',
+    downloaded: '已下载',
+    createKey: '去创建 API Key',
+    downloadFirstHint: '建议先下载客户端，再继续创建和导入凭证。',
+    skip: '跳过',
+    startNow: '开始配置',
+    systems: {
+      windows: 'Windows',
+      macos: 'macOS',
+      linux: 'Linux',
+      unknown: '当前系统'
+    },
+    keyConceptTitle: 'API Key 是访问凭证',
+    keyConceptBody:
+      '客户端会用 API Key 访问当前平台。创建时选择的分组决定可用模型和扣费倍率，倍率越大，同样请求扣费越高。',
+    afterImportTitle: '导入后怎么做',
+    tabs: {
+      chat: '聊天客户端',
+      chatShort: '聊天',
+      coding: '编程工具',
+      codingShort: '编程'
+    },
+    cherry: {
+      title: '用 Cherry Studio 开始聊天',
+      description: '适合桌面聊天、模型切换和日常对话。',
+      product: 'Cherry Studio',
+      advantages: {
+        chat: '更适合普通用户直接聊天，不需要写代码或配置命令行。',
+        models: '导入后可以获取模型列表，在首页直接切换模型使用。'
+      },
+      afterImport:
+        '如果浏览器或系统询问是否打开 Cherry Studio，请点击打开。进入 Cherry Studio 后点击添加，再点击获取模型列表，选择要使用的模型，回到首页切换模型即可开始。'
+    },
+    ccswitch: {
+      title: '用 CC Switch 配置编程客户端',
+      description: '适合把同一个平台凭证导入到 Codex、Claude Code、Gemini CLI 和 OpenCode 等编程工具里，减少反复手动配置。',
+      product: 'CC Switch',
+      advantages: {
+        unified: '一次导入，统一管理多个编程客户端的服务配置。',
+        clients: '覆盖 Codex、Claude Code、Gemini CLI、OpenCode 等常见开发工具。',
+        routing: '会按你选择的分组类型自动映射：OpenAI 到 Codex，Gemini 到 Gemini，其他默认 Claude Code。',
+        fallback: '一键导入不可用时，也能回到手动配置方式复制 API 地址和密钥。'
+      },
+      afterImport:
+        '系统会按分组类型导入：OpenAI 分组导入为 Codex，Gemini 分组导入为 Gemini，其他默认导入为 Claude Code。若一键导入不可用，请用“使用密钥”里的手动配置。'
+    },
+    steps: {
+      introEyebrow: '选择使用方式',
+      downloadEyebrow: '安装客户端',
+      createKeyEyebrow: '生成凭证',
+      cherryIntroNav: '了解 Cherry',
+      ccswitchIntroNav: '了解 CC Switch',
+      introNavHint: '先确认用哪个客户端',
+      cherryDownloadNav: '打开下载页',
+      ccswitchDownloadNav: '打开下载页',
+      downloadNavHint: '在下载页选择安装包',
+      createKeyNav: '创建 API Key',
+      createKeyNavHint: '创建后回到列表导入',
+      cherryDownloadTitle: '打开 Cherry Studio 下载页',
+      cherryDownloadBody:
+        '下载页会提供不同系统的安装入口。请根据你的电脑选择 Windows、macOS 或 Linux 对应安装包；安装完成后回到这里继续。',
+      ccswitchDownloadTitle: '打开 CC Switch Releases',
+      ccswitchDownloadBody:
+        '打开后请向下滑到 Assets 区域。Windows 推荐下载 .msi，macOS 推荐下载 .dmg，Ubuntu/Debian 推荐 .deb，其他 Linux 不确定时选 .AppImage；安装完成后回到这里继续。',
+      githubNetworkHint: 'GitHub 下载可能需要梯子或网络代理；打不开时请先切换网络再下载。',
+      ccswitchDetectedSystem: '浏览器识别你可能是 {system}，建议在 Assets 里找文件名包含 {suffix} 的安装包。识别不准时按自己的系统手动选择。',
+      downloadPageHint: '这个按钮只是打开官方下载页面；浏览器无法百分百准确替你选择安装包。',
+      keyConceptTimed:
+        'API Key 是客户端访问本平台的凭证。分组决定可用模型和扣费倍率，倍率越大，同样请求扣费越高。',
+      downloadCherryTitle: '下载 Cherry Studio',
+      downloadCherryBody:
+        '推荐先安装 Cherry Studio。下载完成后回到这里点击“已下载”，再创建用于绑定客户端的 API Key。',
+      downloadCcsTitle: '下载 CC Switch',
+      downloadCcsBody:
+        '推荐先安装 CC Switch。它可以统一管理 Codex、Claude Code、Gemini CLI 和 OpenCode 的服务配置。',
+      createKeyTitle: '创建 API Key',
+      createKeyBody:
+        '点击按钮后会进入 API Key 页面并自动打开创建弹窗。名称会自动预填，你只需要选择合适的分组并创建。',
+      importCherryTitle: '导入 Cherry Studio',
+      importCherryBody:
+        '创建成功后，列表中会高亮“导入 Cherry Studio”按钮。点击后网页会直接唤起 Cherry Studio，不再额外弹本系统确认框。',
+      useCherryTitle: '获取模型并开始使用',
+      useCherryBody:
+        '在 Cherry Studio 的弹窗中点击添加，再点击获取模型列表，把自己要使用的模型加入后，回到首页切换模型即可对话。',
+      importCcsTitle: '导入 CC Switch',
+      importCcsBody:
+        '创建成功后，点击高亮的“导入到 CC Switch”。如果管理员隐藏了一键导入按钮，页面会引导你打开手动配置。',
+      useCcsTitle: '在编程工具里使用',
+      useCcsBody:
+        '导入完成后，打开对应客户端选择刚添加的服务。Codex、Claude Code、Gemini CLI 或 OpenCode 会使用当前 API Key 访问平台。'
+    }
+  },
+
   // API Keys
   keys: {
     title: 'API 密钥',
@@ -700,7 +898,130 @@ export default {
     created: '创建时间',
     copyToClipboard: '复制到剪贴板',
     copied: '已复制！',
-    importToCcSwitch: '导入到 CCS',
+    importToCcSwitch: '导入到 CC Switch',
+    importToCherryStudio: '导入 Cherry Studio',
+    manualConfig: '手动配置',
+    guide: {
+      dismiss: '我知道了',
+      stepCreate: '创建 API Key',
+      stepImport: '导入客户端',
+      create: {
+        name: {
+          title: '确认这个 API Key 的名称',
+          body: '名称只是方便你以后识别。这里已经按当前客户端预填好了，你也可以改成自己容易记住的名字。'
+        },
+        group: {
+          title: '选择要使用的分组',
+          body: '分组决定可用模型和扣费倍率。倍率越大越贵，建议新手先选自己最常用、倍率合适的分组。'
+        },
+        submit: {
+          title: '点击创建，生成访问凭证',
+          body: '创建成功后会回到列表，并高亮下一步要点击的导入按钮。'
+        }
+      },
+      import: {
+        cherry: {
+          title: '点击“导入 Cherry Studio”',
+          body: '网页会尝试唤起 Cherry Studio。如果浏览器或系统弹出“打开 Cherry Studio”，请点打开；进入 Cherry Studio 后点添加，再获取模型列表并选择要用的模型。'
+        },
+        ccswitch: {
+          title: '点击“导入到 CC Switch”',
+          body: '系统会按分组类型导入：OpenAI 分组导入为 Codex，Gemini 分组导入为 Gemini，其他默认导入为 Claude Code。',
+          manualBody: '管理员隐藏了一键导入按钮。请点击高亮的“手动配置”，复制 API 地址和密钥到你的编程工具。'
+        }
+      }
+    },
+    clientGuide: {
+      afterImport: '客户端内操作',
+      later: '稍后再看',
+      done: '我已完成',
+      previous: '上一步',
+      next: '下一步',
+      progress: '第 {current} / {total} 步',
+      addCherry: '继续添加 Cherry Studio',
+      addCcswitch: '继续添加 CC Switch',
+      cherry: {
+        title: '在 Cherry Studio 里完成添加',
+        body: '网页已经尝试打开 Cherry Studio。请按客户端弹窗里的步骤继续完成绑定。',
+        steps: {
+          open: {
+            title: '允许浏览器打开 Cherry Studio',
+            body: '如果系统弹出“要打开 Cherry Studio 吗？”，点击“打开 Cherry Studio”。这是系统级确认，网页无法替你跳过。'
+          },
+          add: {
+            title: '在 Cherry Studio 弹窗里点击添加',
+            body: '确认服务商名称、基础 URL 和 API 密钥后，点击右下角“添加”，让 Cherry Studio 保存当前平台凭证。'
+          },
+          models: {
+            title: '先获取模型列表',
+            body: '进入模型服务页面，点击“获取模型列表”。这一步只是把当前平台可用模型拉取到 Cherry Studio。'
+          },
+          addModel: {
+            title: '再添加你要使用的模型',
+            body: '打开模型列表后，点击模型右侧的加号，把你要用的模型添加到 Cherry Studio。可以先选一个常用模型，后续再补充。'
+          },
+          use: {
+            title: '回到首页切换模型开始使用',
+            body: '回到 Cherry Studio 首页，在顶部模型选择处切换到刚添加的模型，然后就可以开始对话。'
+          }
+        }
+      },
+      ccswitch: {
+        title: '在 CC Switch 里完成导入',
+        body: '网页已经尝试打开 CC Switch。请按客户端提示确认导入，并在对应编程工具中选择刚添加的服务。',
+        steps: {
+          open: {
+            title: '允许浏览器打开 CC Switch',
+            body: '如果系统弹出“打开 CC Switch”，请选择打开。导入窗口会带上当前 API 地址和密钥。'
+          },
+          confirm: {
+            title: '确认或检查导入的服务配置',
+            body: '在 CC Switch 的添加服务界面确认名称、API 地址和密钥；需要时可以调整服务显示名后保存。'
+          },
+          enable: {
+            title: '启用刚导入的 API',
+            body: '导入完成后，在 CC Switch 的供应商列表里找到刚添加的平台，点击右侧蓝色“启用”按钮。未启用时，后续编程工具不会使用这个 API。'
+          },
+          select: {
+            title: '确认当前 API 的导入目标',
+            body: 'CC Switch 会根据当前 API 的分组类型自动选择导入目标。请重点确认下面这条提示，后续只需要重启对应软件即可使用。'
+          },
+          use: {
+            title: '重启对应软件后使用',
+            body: '启用后请重启上一步提示的软件，让 CC Switch 新配置生效。重启后在对应客户端里选择刚导入的服务即可开始使用。'
+          }
+        },
+        targetNotice: {
+          eyebrow: '当前导入目标',
+          body: '当前 API 是 {subscription}，将导入到 {target}。',
+          subscriptionFallback: '当前分组订阅',
+          subscriptionLabel: '{platform} {type}',
+          standardType: '标准订阅',
+          subscriptionType: '包月订阅',
+          platforms: {
+            anthropic: 'Claude',
+            openai: 'OpenAI',
+            gemini: 'Gemini',
+            antigravity: 'Antigravity'
+          },
+          targets: {
+            openai: 'Codex',
+            gemini: 'Gemini',
+            claude: 'Claude Code'
+          }
+        },
+        usageNotice: {
+          eyebrow: '可使用的软件',
+          body: '重启后可在 {apps} 中使用。',
+          apps: {
+            openai: 'Codex App 和 Codex CLI',
+            gemini: 'Gemini CLI',
+            claude: 'Claude Code',
+            antigravity: 'Claude Code 或 Gemini CLI'
+          },
+        }
+      }
+    },
     enable: '启用',
     disable: '禁用',
     nameLabel: '名称',
@@ -789,6 +1110,9 @@ export default {
     ipBlacklistPlaceholder: '1.2.3.4\n5.6.0.0/16',
     ipBlacklistHint: '每行一个 IP 或 CIDR，这些 IP 将被禁止使用此密钥',
     ipRestrictionEnabled: '已配置 IP 限制',
+    guideImportHint: 'API Key 已创建，请点击高亮的导入按钮绑定客户端。',
+    cherryStudioNotInstalled:
+      '请确认已安装 Cherry Studio，或手动复制 API 地址和密钥进行配置。',
     ccSwitchNotInstalled:
       'CC-Switch 未安装或协议处理程序未注册。请先安装 CC-Switch 或手动复制 API 密钥。',
     ccsClientSelect: {
@@ -5956,6 +6280,14 @@ export default {
         cancelRateLimitWindowModeFixed: '固定',
         alipayForceQRCode: '支付宝强制二维码支付',
         alipayForceQRCodeHint: '启用后，移动端支付宝用户将统一使用二维码扫码支付，不再跳转至手机网站支付',
+        wechatMpFollowReward: '关注公众号送余额',
+        wechatMpFollowRewardHint: '开启后，用户可在充值页扫码关注公众号领取一次性 USD 余额奖励。',
+        wechatMpRewardAmount: '赠送金额（USD）',
+        wechatMpAppId: '公众号 AppID',
+        wechatMpAppSecret: '公众号 AppSecret',
+        wechatMpConfigHint: '如这里留空，将自动复用“公众号登录”里的公众号 AppID/AppSecret；系统会自动获取 access_token，不需要配置服务器 Token 或回调 URL。',
+        secretConfigured: '已配置，留空不变',
+        secretKeepPlaceholder: '留空则保持当前密钥不变',
         helpText: '帮助文本',
         helpImageUrl: '帮助图片链接',
         manageProviders: '管理服务商',
@@ -7020,6 +7352,24 @@ export default {
     stripeNotConfigured: 'Stripe 未配置',
     airwallexLoadFailed: 'Airwallex 支付组件加载失败，请刷新页面重试',
     airwallexMissingParams: '缺少 Airwallex 支付参数',
+    wechatMpReward: {
+      button: '关注公众号送 {amount}$ 余额',
+      claimed: '已关注/已领取',
+      title: '关注公众号领取余额',
+      description: '使用微信扫码关注公众号，新用户首次关注后自动赠送 {amount}$ 余额。',
+      scanHint: '请使用微信扫码并完成关注',
+      waiting: '关注后请稍等，系统会自动检测并发放余额。',
+      success: '余额已到账',
+      alreadyFollowed: '该微信号已关注过公众号，不能重复领取奖励。',
+      refresh: '我已关注，刷新状态',
+      claim: '我已关注，领取余额',
+      notFollowedYet: '还没有检测到关注，请确认已用同一个微信号关注公众号。',
+      loading: '正在生成专属二维码...',
+      qrFailed: '二维码生成失败，请稍后重试',
+      claimFailed: '领取失败，请稍后重试',
+      notConfigured: '公众号奖励暂未配置完成',
+      expiresAt: '二维码有效期至 {time}',
+    },
     errors: {
       tooManyPending: '待支付订单过多（最多 {max} 个），请先完成或取消现有订单',
       cancelRateLimited: '取消订单过于频繁，请稍后再试',
@@ -7050,6 +7400,13 @@ export default {
       PAYMENT_GATEWAY_ERROR: '支付方式不可用',
       NO_AVAILABLE_INSTANCE: '暂无可用的支付通道',
       PAYMENT_PROVIDER_MISCONFIGURED: '支付通道配置错误，请联系管理员',
+      WECHAT_MP_FOLLOW_REWARD_NOT_CONFIGURED: '公众号奖励暂未配置完成',
+      WECHAT_MP_FOLLOW_REWARD_ALREADY_CLAIMED: '公众号关注奖励已领取',
+      WECHAT_MP_FOLLOW_REWARD_ALREADY_FOLLOWED: '该微信号已关注过公众号，不能重复领取奖励',
+      WECHAT_MP_QRCODE_CREATE_FAILED: '公众号二维码生成失败',
+      WECHAT_MP_ACCESS_TOKEN_FAILED: '公众号 Access Token 获取失败',
+      WECHAT_MP_OPENID_NOT_BOUND: '当前账号还没有绑定公众号 openid，请先在微信内使用公众号登录或绑定后再领取。',
+      WECHAT_MP_USERINFO_FAILED: '公众号关注状态查询失败，请确认公众号 AppID/AppSecret 正确且该账号具备接口权限。',
       WXPAY_CONFIG_MISSING_KEY: '微信支付配置缺少必填项：{key}',
       WXPAY_CONFIG_INVALID_KEY_LENGTH: '微信支付 {key} 长度错误，应为 {expected} 字节（实际 {actual}）',
       WXPAY_CONFIG_INVALID_KEY: '微信支付 {key} 格式错误，请确认复制了完整的 PEM 内容',

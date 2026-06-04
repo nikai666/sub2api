@@ -31,6 +31,13 @@ func RegisterPaymentRoutes(
 		authenticated.GET("/channels", paymentHandler.GetChannels)
 		authenticated.GET("/limits", paymentHandler.GetLimits)
 
+		wechatMP := authenticated.Group("/wechat-mp/follow-reward")
+		{
+			wechatMP.GET("/status", paymentHandler.GetWeChatMPFollowRewardStatus)
+			wechatMP.POST("/qrcode", paymentHandler.CreateWeChatMPFollowRewardQRCode)
+			wechatMP.POST("/claim", paymentHandler.ClaimWeChatMPFollowReward)
+		}
+
 		orders := authenticated.Group("/orders")
 		{
 			orders.POST("", paymentHandler.CreateOrder)
@@ -51,6 +58,12 @@ func RegisterPaymentRoutes(
 	{
 		public.POST("/orders/verify", paymentHandler.VerifyOrderPublic)
 		public.POST("/orders/resolve", paymentHandler.ResolveOrderPublicByResumeToken)
+	}
+
+	wechatMPCallback := v1.Group("/payment/wechat-mp")
+	{
+		wechatMPCallback.GET("/callback", paymentHandler.VerifyWeChatMPFollowRewardCallback)
+		wechatMPCallback.POST("/callback", paymentHandler.HandleWeChatMPFollowRewardCallback)
 	}
 
 	// --- Webhook endpoints (no auth) ---

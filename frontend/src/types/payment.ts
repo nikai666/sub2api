@@ -71,6 +71,26 @@ export interface CheckoutInfoResponse {
   stripe_publishable_key: string
   /** When true, Alipay payments on mobile always show the QR code instead of redirecting */
   alipay_force_qrcode?: boolean
+  wechat_mp_follow_reward?: WeChatMPFollowRewardStatus
+}
+
+export interface WeChatMPFollowRewardStatus {
+  enabled: boolean
+  amount: number
+  subscribed: boolean
+  rewarded: boolean
+  openid?: string
+  nickname?: string
+  rewarded_at?: number
+  missing?: string[]
+}
+
+export interface WeChatMPFollowRewardQRCode {
+  qr_code_url: string
+  scene: string
+  expires_in: number
+  expires_at: number
+  ticket?: string
 }
 
 // ==================== Orders ====================

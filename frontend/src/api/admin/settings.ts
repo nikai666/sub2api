@@ -586,6 +586,10 @@ export interface SystemSettings {
   payment_cancel_rate_limit_unit: string;
   payment_cancel_rate_limit_window_mode: string;
   payment_alipay_force_qrcode?: boolean;
+  payment_wechat_mp_follow_reward_enabled: boolean;
+  payment_wechat_mp_follow_reward_amount: number;
+  payment_wechat_mp_app_id: string;
+  payment_wechat_mp_app_secret_configured: boolean;
   payment_visible_method_alipay_source?: string;
   payment_visible_method_wxpay_source?: string;
   payment_visible_method_alipay_enabled?: boolean;
@@ -817,6 +821,10 @@ export interface UpdateSettingsRequest {
   payment_cancel_rate_limit_unit?: string;
   payment_cancel_rate_limit_window_mode?: string;
   payment_alipay_force_qrcode?: boolean;
+  payment_wechat_mp_follow_reward_enabled?: boolean;
+  payment_wechat_mp_follow_reward_amount?: number;
+  payment_wechat_mp_app_id?: string;
+  payment_wechat_mp_app_secret?: string;
   payment_visible_method_alipay_source?: string;
   payment_visible_method_wxpay_source?: string;
   payment_visible_method_alipay_enabled?: boolean;

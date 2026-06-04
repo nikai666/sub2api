@@ -33,9 +33,24 @@
           <template v-if="activeTab === 'recharge'">
             <!-- Recharge Account Card -->
             <div class="card p-5">
-              <p class="text-xs font-medium text-gray-400 dark:text-gray-500">{{ t('payment.rechargeAccount') }}</p>
-              <p class="mt-1 text-base font-semibold text-gray-900 dark:text-white">{{ user?.username || '' }}</p>
-              <p class="mt-0.5 text-sm font-medium text-green-600 dark:text-green-400">{{ t('payment.currentBalance') }}: {{ user?.balance?.toFixed(2) || '0.00' }}</p>
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p class="text-xs font-medium text-gray-400 dark:text-gray-500">{{ t('payment.rechargeAccount') }}</p>
+                  <p class="mt-1 text-base font-semibold text-gray-900 dark:text-white">{{ user?.username || '' }}</p>
+                  <p class="mt-0.5 text-sm font-medium text-green-600 dark:text-green-400">{{ t('payment.currentBalance') }}: {{ user?.balance?.toFixed(2) || '0.00' }}</p>
+                </div>
+                <button
+                  v-if="wechatRewardVisible"
+                  type="button"
+                  class="btn shrink-0 px-4 py-2 text-sm"
+                  :class="wechatRewardClaimed ? 'btn-secondary opacity-70' : 'bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600'"
+                  :disabled="wechatRewardClaimed || wechatRewardLoading"
+                  @click="openWechatRewardModal"
+                >
+                  <span v-if="wechatRewardClaimed">{{ t('payment.wechatMpReward.claimed') }}</span>
+                  <span v-else>{{ t('payment.wechatMpReward.button', { amount: wechatRewardAmountText }) }}</span>
+                </button>
+              </div>
             </div>
             <div v-if="enabledMethods.length === 0" class="card py-16 text-center">
               <p class="text-gray-500 dark:text-gray-400">{{ t('payment.notAvailable') }}</p>
@@ -233,6 +248,79 @@
         </div>
       </Transition>
     </Teleport>
+    <!-- WeChat Official Account Follow Reward Modal -->
+    <Teleport to="body">
+      <Transition name="modal">
+        <div
+          v-if="showWechatRewardModal"
+          class="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          @click.self="closeWechatRewardModal"
+        >
+          <div class="relative w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-2xl dark:border-dark-700 dark:bg-dark-900">
+            <button
+              type="button"
+              class="absolute right-4 top-4 rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-dark-700 dark:hover:text-gray-200"
+              @click="closeWechatRewardModal"
+            >
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+
+            <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-300">
+              <Icon name="gift" size="lg" />
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ t('payment.wechatMpReward.title') }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+              {{ t('payment.wechatMpReward.description', { amount: wechatRewardAmountText }) }}
+            </p>
+
+            <div class="mt-5 rounded-2xl border border-gray-100 bg-gray-50 p-4 dark:border-dark-700 dark:bg-dark-800">
+              <div v-if="wechatRewardStatus?.rewarded" class="py-6">
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white">
+                  <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <p class="mt-3 text-sm font-medium text-emerald-700 dark:text-emerald-300">{{ t('payment.wechatMpReward.success') }}</p>
+              </div>
+              <div v-else-if="wechatRewardStatus?.subscribed" class="py-6">
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300">
+                  <Icon name="exclamationTriangle" size="lg" />
+                </div>
+                <p class="mt-3 text-sm font-medium text-amber-700 dark:text-amber-300">{{ t('payment.wechatMpReward.alreadyFollowed') }}</p>
+              </div>
+              <div v-else-if="wechatRewardQr" class="space-y-3">
+                <img
+                  :src="wechatRewardQr.qr_code_url"
+                  alt=""
+                  class="mx-auto h-56 w-56 rounded-xl bg-white p-2 shadow-sm"
+                />
+                <p class="text-sm font-medium text-gray-700 dark:text-gray-200">{{ t('payment.wechatMpReward.scanHint') }}</p>
+                <p class="text-xs text-gray-400 dark:text-gray-500">{{ t('payment.wechatMpReward.waiting') }}</p>
+                <p v-if="wechatRewardExpiresAtText" class="text-xs text-gray-400 dark:text-gray-500">
+                  {{ t('payment.wechatMpReward.expiresAt', { time: wechatRewardExpiresAtText }) }}
+                </p>
+              </div>
+              <div v-else class="flex flex-col items-center justify-center py-10 text-sm text-gray-500 dark:text-gray-400">
+                <div class="mb-3 h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
+                {{ t('payment.wechatMpReward.loading') }}
+              </div>
+            </div>
+
+            <div class="mt-5 flex gap-3">
+              <button
+                type="button"
+                class="btn btn-secondary flex-1"
+                :disabled="wechatRewardLoading"
+                @click="claimWechatReward(true)"
+              >
+                {{ t('payment.wechatMpReward.claim') }}
+              </button>
+              <button type="button" class="btn btn-primary flex-1" @click="closeWechatRewardModal">
+                {{ t('common.close') }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
     <!-- Image Preview Overlay -->
     <Teleport to="body">
       <Transition name="modal">
@@ -245,7 +333,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
@@ -255,7 +343,7 @@ import { useAppStore } from '@/stores'
 import { paymentAPI } from '@/api/payment'
 import { extractApiErrorMessage, extractI18nErrorMessage } from '@/utils/apiError'
 import { isMobileDevice } from '@/utils/device'
-import type { SubscriptionPlan, CheckoutInfoResponse, CreateOrderResult, OrderType } from '@/types/payment'
+import type { SubscriptionPlan, CheckoutInfoResponse, CreateOrderResult, OrderType, WeChatMPFollowRewardQRCode, WeChatMPFollowRewardStatus } from '@/types/payment'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import AmountInput from '@/components/payment/AmountInput.vue'
 import PaymentMethodSelector from '@/components/payment/PaymentMethodSelector.vue'
@@ -306,8 +394,23 @@ const amount = ref<number | null>(null)
 const selectedMethod = ref('')
 const selectedPlan = ref<SubscriptionPlan | null>(null)
 const previewImage = ref('')
+const wechatRewardStatus = ref<WeChatMPFollowRewardStatus | null>(null)
+const wechatRewardQr = ref<WeChatMPFollowRewardQRCode | null>(null)
+const showWechatRewardModal = ref(false)
+const wechatRewardLoading = ref(false)
+const wechatRewardPolling = ref<number | null>(null)
+const wechatRewardSuccessNotified = ref(false)
 
 const paymentPhase = ref<'select' | 'paying'>('select')
+
+const wechatRewardVisible = computed(() => !!wechatRewardStatus.value?.enabled)
+const wechatRewardClaimed = computed(() => !!(wechatRewardStatus.value?.rewarded || wechatRewardStatus.value?.subscribed))
+const wechatRewardAmountText = computed(() => (wechatRewardStatus.value?.amount || 0).toFixed(2))
+const wechatRewardExpiresAtText = computed(() => {
+  const expiresAt = wechatRewardQr.value?.expires_at
+  if (!expiresAt) return ''
+  return new Date(expiresAt * 1000).toLocaleString()
+})
 
 interface CreateOrderOptions {
   openid?: string
@@ -1014,10 +1117,86 @@ async function resumeWechatPaymentFromQuery() {
   }
 }
 
+function stopWechatRewardPolling() {
+  if (wechatRewardPolling.value != null) {
+    window.clearInterval(wechatRewardPolling.value)
+    wechatRewardPolling.value = null
+  }
+}
+
+async function handleWechatRewardStatus(status: WeChatMPFollowRewardStatus, notify: boolean) {
+  wechatRewardStatus.value = status
+  checkout.value.wechat_mp_follow_reward = status
+  if (status.rewarded) {
+    stopWechatRewardPolling()
+    await authStore.refreshUser()
+    if (notify && !wechatRewardSuccessNotified.value) {
+      wechatRewardSuccessNotified.value = true
+      appStore.showSuccess(t('payment.wechatMpReward.success'))
+    }
+    return
+  }
+  if (status.subscribed) {
+    stopWechatRewardPolling()
+    if (notify && !wechatRewardSuccessNotified.value) {
+      wechatRewardSuccessNotified.value = true
+      appStore.showWarning(t('payment.wechatMpReward.alreadyFollowed'))
+    }
+  }
+}
+
+async function claimWechatReward(notify = false): Promise<WeChatMPFollowRewardStatus | null> {
+  if (wechatRewardLoading.value && notify) return wechatRewardStatus.value
+  try {
+    const res = await paymentAPI.claimWechatMpFollowReward()
+    await handleWechatRewardStatus(res.data, notify)
+    if (notify && !res.data.rewarded && !res.data.subscribed) {
+      appStore.showInfo(t('payment.wechatMpReward.notFollowedYet'))
+    }
+    return res.data
+  } catch (err: unknown) {
+    if (notify) {
+      appStore.showError(extractI18nErrorMessage(err, t, 'payment.errors', t('payment.wechatMpReward.claimFailed')))
+    }
+    return null
+  }
+}
+
+function startWechatRewardPolling() {
+  stopWechatRewardPolling()
+  wechatRewardPolling.value = window.setInterval(() => {
+    claimWechatReward(true).catch(() => {})
+  }, 3000)
+}
+
+async function openWechatRewardModal() {
+  if (wechatRewardClaimed.value || wechatRewardLoading.value) return
+  showWechatRewardModal.value = true
+  wechatRewardQr.value = null
+  wechatRewardLoading.value = true
+  wechatRewardSuccessNotified.value = false
+  try {
+    const res = await paymentAPI.createWechatMpFollowRewardQr()
+    wechatRewardQr.value = res.data
+    startWechatRewardPolling()
+  } catch (err: unknown) {
+    appStore.showError(extractI18nErrorMessage(err, t, 'payment.errors', t('payment.wechatMpReward.qrFailed')))
+  } finally {
+    wechatRewardLoading.value = false
+  }
+}
+
+function closeWechatRewardModal() {
+  showWechatRewardModal.value = false
+  stopWechatRewardPolling()
+  claimWechatReward(false).catch(() => {})
+}
+
 onMounted(async () => {
   try {
     const res = await paymentAPI.getCheckoutInfo()
     checkout.value = res.data
+    wechatRewardStatus.value = res.data.wechat_mp_follow_reward ?? null
     if (enabledMethods.value.length) {
       const order: readonly string[] = METHOD_ORDER
       const sorted = [...enabledMethods.value].sort((a, b) => {
@@ -1073,5 +1252,9 @@ onMounted(async () => {
   finally { loading.value = false }
   // Fetch active subscriptions (uses cache, non-blocking)
   subscriptionStore.fetchActiveSubscriptions().catch(() => {})
+})
+
+onUnmounted(() => {
+  stopWechatRewardPolling()
 })
 </script>

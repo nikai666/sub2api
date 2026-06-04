@@ -1,0 +1,19 @@
+<svg width="960" height="560" viewBox="0 0 960 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="560" rx="28" fill="#F8FAFC"/>
+  <rect x="24" y="28" width="912" height="504" rx="18" fill="white" stroke="#DDE3EA"/>
+  <rect x="24" y="28" width="912" height="56" fill="#F5F5F6"/>
+  <rect x="40" y="34" width="76" height="44" rx="6" fill="white" stroke="#EF4444" stroke-width="4"/>
+  <text x="65" y="62" fill="#111827" font-family="Arial, sans-serif" font-size="20">首页</text>
+  <rect x="24" y="84" width="196" height="448" fill="#F7F7F8"/>
+  <text x="78" y="160" fill="#111827" font-family="Arial, sans-serif" font-size="20">助手</text>
+  <text x="78" y="214" fill="#111827" font-family="Arial, sans-serif" font-size="20">新建话题</text>
+  <rect x="236" y="100" width="678" height="414" rx="18" fill="white"/>
+  <text x="306" y="134" fill="#111827" font-family="Arial, sans-serif" font-size="18" font-weight="700">默认助手</text>
+  <text x="424" y="134" fill="#111827" font-family="Arial, sans-serif" font-size="20" font-weight="700">gpt-5.5 | 42</text>
+  <path d="M514 134 L522 126 L530 134" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M548 250 C520 206 498 168 466 142" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+  <path d="M466 142 L474 171 L493 148 Z" fill="#EF4444"/>
+  <text x="520" y="292" fill="#EF4444" font-family="Arial, sans-serif" font-size="28" font-weight="700">这里切模型</text>
+  <rect x="255" y="434" width="640" height="72" rx="24" fill="#F5F5F5" stroke="#DDE3EA"/>
+  <text x="280" y="476" fill="#111827" font-family="Arial, sans-serif" font-size="22">你好</text>
+</svg>

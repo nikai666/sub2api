@@ -1,0 +1,27 @@
+<svg width="960" height="560" viewBox="0 0 960 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="560" rx="28" fill="#F8FAFC"/>
+  <rect x="184" y="28" width="592" height="504" rx="20" fill="white" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="226" y="90" fill="#111827" font-family="Arial, sans-serif" font-size="28" font-weight="700">确认导入供应商配置</text>
+  <text x="226" y="128" fill="#6B7280" font-family="Arial, sans-serif" font-size="20">以下配置将导入到 CC Switch</text>
+  <path d="M184 162 H776" stroke="#E5E7EB"/>
+  <text x="236" y="212" fill="#6B7280" font-family="Arial, sans-serif" font-size="20" font-weight="700">应用类型</text>
+  <text x="412" y="212" fill="#111827" font-family="Arial, sans-serif" font-size="20" font-weight="700">Codex</text>
+  <text x="236" y="262" fill="#6B7280" font-family="Arial, sans-serif" font-size="20" font-weight="700">供应商名称</text>
+  <text x="412" y="262" fill="#111827" font-family="Arial, sans-serif" font-size="20" font-weight="700">VeryGoodAI</text>
+  <text x="236" y="312" fill="#6B7280" font-family="Arial, sans-serif" font-size="20" font-weight="700">官网地址</text>
+  <text x="412" y="312" fill="#2563EB" font-family="Arial, sans-serif" font-size="20">http://127.0.0.1:8080</text>
+  <text x="236" y="362" fill="#6B7280" font-family="Arial, sans-serif" font-size="20" font-weight="700">API 端点</text>
+  <circle cx="421" cy="356" r="5" fill="#3B82F6"/>
+  <text x="450" y="362" fill="#111827" font-family="Arial, sans-serif" font-size="20" font-weight="700">http://127.0.0.1:8080</text>
+  <text x="236" y="412" fill="#6B7280" font-family="Arial, sans-serif" font-size="20" font-weight="700">API 密钥</text>
+  <text x="412" y="412" fill="#6B7280" font-family="Arial, sans-serif" font-size="20">sk-2******************</text>
+  <path d="M236 448 H724" stroke="#E5E7EB"/>
+  <rect x="226" y="466" width="498" height="52" rx="14" fill="#FEF3C7"/>
+  <text x="248" y="498" fill="#92400E" font-family="Arial, sans-serif" font-size="18">请确认信息准确无误后再导入。</text>
+  <path d="M646 474 C674 482 692 492 704 506" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+  <path d="M704 506 L676 496 L694 478 Z" fill="#EF4444"/>
+  <rect x="584" y="478" width="88" height="56" rx="16" fill="white" stroke="#E5E7EB"/>
+  <text x="610" y="514" fill="#6B7280" font-family="Arial, sans-serif" font-size="22">取消</text>
+  <rect x="686" y="478" width="88" height="56" rx="16" fill="#0EA5E9"/>
+  <text x="712" y="514" fill="white" font-family="Arial, sans-serif" font-size="22" font-weight="700">导入</text>
+</svg>

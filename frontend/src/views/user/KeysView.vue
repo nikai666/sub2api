@@ -41,7 +41,7 @@
         >
           <Icon name="refresh" size="md" :class="loading ? 'animate-spin' : ''" />
         </button>
-        <button @click="showCreateModal = true" class="btn btn-primary" data-tour="keys-create-btn">
+        <button @click="openCreateModal()" class="btn btn-primary" data-tour="keys-create-btn">
           <Icon name="plus" size="md" class="mr-2" />
           {{ t('keys.createKey') }}
         </button>
@@ -49,6 +49,32 @@
       </template>
 
       <template #table>
+        <div
+          v-if="showGuideImportPanel"
+          class="border-b border-primary-100 bg-primary-50/80 px-5 py-4 dark:border-primary-900/40 dark:bg-primary-900/20"
+        >
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex min-w-0 gap-3">
+              <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-white">
+                <Icon :name="guideMode === 'cherry' ? 'chatBubble' : 'terminal'" size="sm" />
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
+                  {{ t('keys.guide.stepImport') }}
+                </div>
+                <h3 class="mt-0.5 text-sm font-semibold text-gray-900 dark:text-white">
+                  {{ t(guideImportTitleKey) }}
+                </h3>
+                <p class="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                  {{ t(guideImportBodyKey) }}
+                </p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary self-start sm:self-center" @click="clearCurrentUsageGuide">
+              {{ t('keys.guide.dismiss') }}
+            </button>
+          </div>
+        </div>
         <DataTable
           :columns="columns"
           :data="apiKeys"
@@ -319,14 +345,43 @@
                 <Icon name="terminal" size="sm" />
                 <span class="text-xs">{{ t('keys.useKey') }}</span>
               </button>
+              <!-- Import to Cherry Studio Button -->
+              <button
+                @click="importToCherryStudio(row)"
+                :data-guide-import="isGuideImportHighlight(row, 'cherry') ? 'cherry' : undefined"
+                :class="[
+                  'flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-emerald-50 hover:text-emerald-600 dark:hover:bg-emerald-900/20 dark:hover:text-emerald-400',
+                  isGuideImportHighlight(row, 'cherry')
+                    ? 'animate-pulse bg-emerald-50 text-emerald-700 ring-2 ring-emerald-400 dark:bg-emerald-900/25 dark:text-emerald-300'
+                    : ''
+                ]"
+              >
+                <Icon name="upload" size="sm" />
+                <span class="text-xs">{{ t('keys.importToCherryStudio') }}</span>
+              </button>
               <!-- Import to CC Switch Button -->
               <button
                 v-if="!publicSettings?.hide_ccs_import_button"
                 @click="importToCcswitch(row)"
-                class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-900/20 dark:hover:text-blue-400"
+                :data-guide-import="isGuideImportHighlight(row, 'ccswitch') ? 'ccswitch' : undefined"
+                :class="[
+                  'flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-900/20 dark:hover:text-blue-400',
+                  isGuideImportHighlight(row, 'ccswitch')
+                    ? 'animate-pulse bg-blue-50 text-blue-700 ring-2 ring-blue-400 dark:bg-blue-900/25 dark:text-blue-300'
+                    : ''
+                ]"
               >
                 <Icon name="upload" size="sm" />
                 <span class="text-xs">{{ t('keys.importToCcSwitch') }}</span>
+              </button>
+              <button
+                v-else-if="isGuideImportHighlight(row, 'ccswitch')"
+                @click="openManualGuideConfig(row)"
+                data-guide-import="ccswitch"
+                class="animate-pulse flex flex-col items-center gap-0.5 rounded-lg bg-blue-50 p-1.5 text-blue-700 ring-2 ring-blue-400 transition-colors hover:bg-blue-100 dark:bg-blue-900/25 dark:text-blue-300 dark:hover:bg-blue-900/40"
+              >
+                <Icon name="terminal" size="sm" />
+                <span class="text-xs">{{ t('keys.manualConfig') }}</span>
               </button>
               <!-- Toggle Status Button -->
               <button
@@ -366,7 +421,7 @@
               :title="t('keys.noKeysYet')"
               :description="t('keys.createFirstKey')"
               :action-text="t('keys.createKey')"
-              @action="showCreateModal = true"
+              @action="openCreateModal()"
             />
           </template>
         </DataTable>
@@ -391,8 +446,29 @@
       width="normal"
       @close="closeModals"
     >
+      <div
+        v-if="showGuideCreatePanel"
+        class="mb-5 rounded-xl border border-primary-100 bg-primary-50 p-4 dark:border-primary-900/50 dark:bg-primary-900/20"
+      >
+        <div class="flex gap-3">
+          <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-semibold text-white">
+            {{ guideCreateStepNumber }}
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
+              {{ t('keys.guide.stepCreate') }}
+            </div>
+            <h3 class="mt-1 text-sm font-semibold text-gray-900 dark:text-white">
+              {{ t(guideCreateTitleKey) }}
+            </h3>
+            <p class="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-300">
+              {{ t(guideCreateBodyKey) }}
+            </p>
+          </div>
+        </div>
+      </div>
       <form id="key-form" @submit.prevent="handleSubmit" class="space-y-5">
-        <div>
+        <div :class="guideCreateFieldClass('name')">
           <label class="input-label">{{ t('keys.nameLabel') }}</label>
           <input
             v-model="formData.name"
@@ -401,10 +477,11 @@
             class="input"
             :placeholder="t('keys.namePlaceholder')"
             data-tour="key-form-name"
+            @focus="setGuideCreateStep('name')"
           />
         </div>
 
-        <div>
+        <div :class="guideCreateFieldClass('group')">
           <label class="input-label">{{ t('keys.groupLabel') }}</label>
           <Select
             v-model="formData.group_id"
@@ -413,6 +490,7 @@
             :searchable="true"
             :search-placeholder="t('keys.searchGroup')"
             data-tour="key-form-group"
+            @click="setGuideCreateStep('group')"
           >
             <template #selected="{ option }">
               <GroupBadge
@@ -849,8 +927,14 @@
             form="key-form"
             type="submit"
             :disabled="submitting"
-            class="btn btn-primary"
+            :class="[
+              'btn btn-primary',
+              showGuideCreatePanel && guideCreateStep === 'submit'
+                ? 'animate-pulse ring-2 ring-primary-300 ring-offset-2 ring-offset-white dark:ring-primary-500 dark:ring-offset-dark-900'
+                : ''
+            ]"
             data-tour="key-form-submit"
+            @focus="setGuideCreateStep('submit')"
           >
             <svg
               v-if="submitting"
@@ -1041,18 +1125,143 @@
         </div>
       </div>
     </Teleport>
+
+    <Teleport to="body">
+      <transition name="client-guide">
+        <div
+          v-if="showClientImportGuide"
+          class="fixed inset-0 z-[100000060] flex items-center justify-center bg-gray-950/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="t(clientImportGuideTitleKey)"
+        >
+          <div class="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10 dark:bg-dark-900 dark:ring-white/10">
+            <header class="flex items-start justify-between gap-4 border-b border-gray-200 px-5 py-4 dark:border-dark-700">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wide text-primary-600 dark:text-primary-300">
+                  {{ t('keys.clientGuide.afterImport') }}
+                </div>
+                <h2 class="mt-1 text-xl font-semibold text-gray-900 dark:text-white">
+                  {{ t(clientImportGuideTitleKey) }}
+                </h2>
+                <p class="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-400">
+                  {{ t(clientImportGuideBodyKey) }}
+                </p>
+              </div>
+              <button
+                type="button"
+                class="rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-dark-800 dark:hover:text-gray-200"
+                :title="t('common.close')"
+                @click="finishClientImportGuide"
+              >
+                <Icon name="x" size="md" />
+              </button>
+            </header>
+
+            <main class="max-h-[calc(92vh-170px)] overflow-y-auto p-5">
+              <div
+                class="mb-4 grid gap-2"
+                :style="{ gridTemplateColumns: `repeat(${clientImportGuideSteps.length}, minmax(0, 1fr))` }"
+                aria-hidden="true"
+              >
+                <div
+                  v-for="(_, index) in clientImportGuideSteps"
+                  :key="index"
+                  :class="[
+                    'h-1.5 rounded-full transition-colors',
+                    index <= clientImportGuideStepIndex
+                      ? 'bg-primary-600'
+                      : 'bg-gray-200 dark:bg-dark-700'
+                  ]"
+                />
+              </div>
+
+              <section class="rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-dark-700 dark:bg-dark-950">
+                <div class="mb-4 flex items-start gap-3">
+                  <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-base font-semibold text-white">
+                    {{ clientImportGuideStepIndex + 1 }}
+                  </span>
+                  <div>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                      {{ t(clientImportGuideCurrentStep.titleKey) }}
+                    </h3>
+                    <p class="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-400">
+                      {{ t(clientImportGuideCurrentStep.bodyKey) }}
+                    </p>
+                  </div>
+                </div>
+                <div
+                  v-if="showCcSwitchTargetNotice || showCcSwitchUsageNotice"
+                  class="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-950 shadow-sm dark:border-blue-900/50 dark:bg-blue-900/20 dark:text-blue-100"
+                >
+                  <div class="text-xs font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-300">
+                    {{ t(ccSwitchCurrentNoticeEyebrowKey) }}
+                  </div>
+                  <div class="mt-1 text-lg font-semibold">
+                    {{ ccSwitchCurrentNoticeText }}
+                  </div>
+                </div>
+                <img
+                  class="max-h-[46vh] w-full rounded-xl border border-gray-200 bg-white object-contain shadow-sm dark:border-dark-700 dark:bg-dark-900"
+                  :src="clientImportGuideCurrentStep.image"
+                  :alt="t(clientImportGuideCurrentStep.titleKey)"
+                />
+              </section>
+            </main>
+
+            <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 px-5 py-4 dark:border-dark-700">
+              <div class="text-sm text-gray-500 dark:text-gray-400">
+                {{ t('keys.clientGuide.progress', { current: clientImportGuideStepIndex + 1, total: clientImportGuideSteps.length }) }}
+              </div>
+              <div class="flex flex-wrap justify-end gap-3">
+                <button type="button" class="btn btn-secondary" @click="finishClientImportGuide">
+                  {{ t('keys.clientGuide.later') }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  :disabled="clientImportGuideStepIndex === 0"
+                  @click="previousClientImportGuideStep"
+                >
+                  {{ t('keys.clientGuide.previous') }}
+                </button>
+                <button
+                  v-if="!isClientImportGuideLastStep"
+                  type="button"
+                  class="btn btn-primary"
+                  @click="nextClientImportGuideStep"
+                >
+                  {{ t('keys.clientGuide.next') }}
+                </button>
+                <button
+                  v-if="isClientImportGuideLastStep"
+                  type="button"
+                  class="btn btn-secondary"
+                  @click="addOtherClientGuide"
+                >
+                  {{ t(clientImportGuideOtherActionKey) }}
+                </button>
+                <button v-if="isClientImportGuideLastStep" type="button" class="btn btn-primary" @click="completeClientImportGuide">
+                  {{ t('keys.clientGuide.done') }}
+                </button>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </transition>
+    </Teleport>
   </AppLayout>
 </template>
 
 <script setup lang="ts">
-	import { ref, computed, onMounted, onUnmounted, type ComponentPublicInstance } from 'vue'
+	import { ref, computed, nextTick, onMounted, onUnmounted, watch, type ComponentPublicInstance } from 'vue'
 	import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 	import { useAppStore } from '@/stores/app'
+import { useAuthStore } from '@/stores/auth'
 	import { useOnboardingStore } from '@/stores/onboarding'
 	import { useClipboard } from '@/composables/useClipboard'
 import { getPersistedPageSize } from '@/composables/usePersistedPageSize'
-
-const { t } = useI18n()
 import { keysAPI, authAPI, usageAPI, userGroupsAPI } from '@/api'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import TablePageLayout from '@/components/layout/TablePageLayout.vue'
@@ -1077,6 +1286,23 @@ import {
   buildCcSwitchImportDeeplink,
   type CcSwitchClientType
 } from '@/utils/ccswitchImport'
+import { buildCherryStudioImportDeeplink } from '@/utils/cherryStudioImport'
+import { buildImportProviderName } from '@/utils/importProviderName'
+import {
+  getUsageGuideDefaultKeyName,
+  markUsageGuideSeen,
+  type UsageGuideMode
+} from '@/utils/usageGuide'
+import cherryImportOpenImage from '@/assets/guide/cherry-import-open.svg'
+import cherryImportAddImage from '@/assets/guide/cherry-import-add.svg'
+import cherryImportModelsImage from '@/assets/guide/cherry-import-models.svg'
+import cherryImportAddModelImage from '@/assets/guide/cherry-import-add-model.svg'
+import cherryImportUseImage from '@/assets/guide/cherry-import-use.svg'
+import ccSwitchOpenImage from '@/assets/guide/cc-switch-open.svg'
+import ccSwitchConfirmImportImage from '@/assets/guide/cc-switch-confirm-import.svg'
+import ccSwitchEnableImage from '@/assets/guide/cc-switch-enable.svg'
+import ccSwitchMainImage from '@/assets/guide/cc-switch-main.png'
+import ccSwitchUseImage from '@/assets/guide/cc-switch-use.svg'
 
 // Helper to format date for datetime-local input
 const formatDateTimeLocal = (isoDate: string): string => {
@@ -1096,7 +1322,10 @@ interface GroupOption {
 }
 
 const appStore = useAppStore()
+const authStore = useAuthStore()
 const onboardingStore = useOnboardingStore()
+const route = useRoute()
+const { t } = useI18n()
 const { copyToClipboard: clipboardCopy } = useClipboard()
 
 const columns = computed<Column[]>(() => [
@@ -1146,6 +1375,12 @@ const showUseKeyModal = ref(false)
 const showCcsClientSelect = ref(false)
 const pendingCcsRow = ref<ApiKey | null>(null)
 const selectedKey = ref<ApiKey | null>(null)
+const guideMode = ref<UsageGuideMode | null>(null)
+const guideHighlightKeyId = ref<number | null>(null)
+const guideCreateStep = ref<'name' | 'group' | 'submit'>('name')
+const clientImportGuideMode = ref<UsageGuideMode | null>(null)
+const clientImportGuideStepIndex = ref(0)
+const clientImportGuideKey = ref<ApiKey | null>(null)
 const copiedKeyId = ref<number | null>(null)
 const groupSelectorKeyId = ref<number | null>(null)
 const publicSettings = ref<PublicSettings | null>(null)
@@ -1160,6 +1395,212 @@ const selectedKeyForGroup = computed(() => {
   return apiKeys.value.find((k) => k.id === groupSelectorKeyId.value) || null
 })
 
+const currentGuideMode = computed<UsageGuideMode | null>(() => {
+  const guide = route.query.guide
+  return guide === 'cherry' || guide === 'ccswitch' ? guide : null
+})
+
+const showGuideCreatePanel = computed(() => !!guideMode.value && showCreateModal.value && !showEditModal.value)
+
+const showGuideImportPanel = computed(() => !!guideMode.value && !!guideHighlightKeyId.value && !showCreateModal.value)
+
+const guideCreateStepNumber = computed(() => {
+  if (guideCreateStep.value === 'name') return 1
+  if (guideCreateStep.value === 'group') return 2
+  return 3
+})
+
+const guideCreateTitleKey = computed(() => `keys.guide.create.${guideCreateStep.value}.title`)
+const guideCreateBodyKey = computed(() => `keys.guide.create.${guideCreateStep.value}.body`)
+
+const guideImportTitleKey = computed(() => {
+  return guideMode.value === 'ccswitch'
+    ? 'keys.guide.import.ccswitch.title'
+    : 'keys.guide.import.cherry.title'
+})
+
+const guideImportBodyKey = computed(() => {
+  if (guideMode.value === 'ccswitch' && publicSettings.value?.hide_ccs_import_button) {
+    return 'keys.guide.import.ccswitch.manualBody'
+  }
+  return guideMode.value === 'ccswitch'
+    ? 'keys.guide.import.ccswitch.body'
+    : 'keys.guide.import.cherry.body'
+})
+
+const showClientImportGuide = computed(() => clientImportGuideMode.value !== null)
+
+interface ClientImportGuideStep {
+  titleKey: string
+  bodyKey: string
+  image: string
+}
+
+// CC Switch screenshots are from the official MIT-licensed project:
+// https://github.com/farion1231/cc-switch/tree/main/assets/screenshots
+const clientImportGuideSteps = computed<ClientImportGuideStep[]>(() => {
+  return clientImportGuideMode.value === 'ccswitch'
+    ? [
+        {
+          titleKey: 'keys.clientGuide.ccswitch.steps.open.title',
+          bodyKey: 'keys.clientGuide.ccswitch.steps.open.body',
+          image: ccSwitchOpenImage
+        },
+        {
+          titleKey: 'keys.clientGuide.ccswitch.steps.confirm.title',
+          bodyKey: 'keys.clientGuide.ccswitch.steps.confirm.body',
+          image: ccSwitchConfirmImportImage
+        },
+        {
+          titleKey: 'keys.clientGuide.ccswitch.steps.enable.title',
+          bodyKey: 'keys.clientGuide.ccswitch.steps.enable.body',
+          image: ccSwitchEnableImage
+        },
+        {
+          titleKey: 'keys.clientGuide.ccswitch.steps.select.title',
+          bodyKey: 'keys.clientGuide.ccswitch.steps.select.body',
+          image: ccSwitchMainImage
+        },
+        {
+          titleKey: 'keys.clientGuide.ccswitch.steps.use.title',
+          bodyKey: 'keys.clientGuide.ccswitch.steps.use.body',
+          image: ccSwitchUseImage
+        }
+      ]
+    : [
+        {
+          titleKey: 'keys.clientGuide.cherry.steps.open.title',
+          bodyKey: 'keys.clientGuide.cherry.steps.open.body',
+          image: cherryImportOpenImage
+        },
+        {
+          titleKey: 'keys.clientGuide.cherry.steps.add.title',
+          bodyKey: 'keys.clientGuide.cherry.steps.add.body',
+          image: cherryImportAddImage
+        },
+        {
+          titleKey: 'keys.clientGuide.cherry.steps.models.title',
+          bodyKey: 'keys.clientGuide.cherry.steps.models.body',
+          image: cherryImportModelsImage
+        },
+        {
+          titleKey: 'keys.clientGuide.cherry.steps.addModel.title',
+          bodyKey: 'keys.clientGuide.cherry.steps.addModel.body',
+          image: cherryImportAddModelImage
+        },
+        {
+          titleKey: 'keys.clientGuide.cherry.steps.use.title',
+          bodyKey: 'keys.clientGuide.cherry.steps.use.body',
+          image: cherryImportUseImage
+        }
+      ]
+})
+
+const clientImportGuideCurrentStep = computed(() => {
+  return clientImportGuideSteps.value[clientImportGuideStepIndex.value] || clientImportGuideSteps.value[0]
+})
+
+const isClientImportGuideLastStep = computed(() => {
+  return clientImportGuideStepIndex.value >= clientImportGuideSteps.value.length - 1
+})
+
+const ccSwitchTargetStepIndex = computed(() => {
+  if (clientImportGuideMode.value !== 'ccswitch') return -1
+  return clientImportGuideSteps.value.findIndex((step) => step.titleKey === 'keys.clientGuide.ccswitch.steps.select.title')
+})
+
+const ccSwitchUseStepIndex = computed(() => {
+  if (clientImportGuideMode.value !== 'ccswitch') return -1
+  return clientImportGuideSteps.value.findIndex((step) => step.titleKey === 'keys.clientGuide.ccswitch.steps.use.title')
+})
+
+const showCcSwitchTargetNotice = computed(() => {
+  return clientImportGuideMode.value === 'ccswitch'
+    && clientImportGuideStepIndex.value === ccSwitchTargetStepIndex.value
+})
+
+const showCcSwitchUsageNotice = computed(() => {
+  return clientImportGuideMode.value === 'ccswitch'
+    && clientImportGuideStepIndex.value === ccSwitchUseStepIndex.value
+})
+
+const ccSwitchCurrentNoticeEyebrowKey = computed(() => {
+  return showCcSwitchUsageNotice.value
+    ? 'keys.clientGuide.ccswitch.usageNotice.eyebrow'
+    : 'keys.clientGuide.ccswitch.targetNotice.eyebrow'
+})
+
+const ccSwitchCurrentNoticeText = computed(() => {
+  if (showCcSwitchUsageNotice.value) {
+    return t('keys.clientGuide.ccswitch.usageNotice.body', {
+      apps: ccSwitchCurrentAppsLabel.value
+    })
+  }
+  return t('keys.clientGuide.ccswitch.targetNotice.body', {
+    subscription: ccSwitchCurrentSubscriptionLabel.value,
+    target: ccSwitchCurrentTargetLabel.value
+  })
+})
+
+const ccSwitchCurrentSubscriptionLabel = computed(() => {
+  const group = clientImportGuideKey.value?.group
+  if (!group) return t('keys.clientGuide.ccswitch.targetNotice.subscriptionFallback')
+  const platformKey = `keys.clientGuide.ccswitch.targetNotice.platforms.${group.platform}`
+  const typeKey = group.subscription_type === 'subscription'
+    ? 'keys.clientGuide.ccswitch.targetNotice.subscriptionType'
+    : 'keys.clientGuide.ccswitch.targetNotice.standardType'
+  return t('keys.clientGuide.ccswitch.targetNotice.subscriptionLabel', {
+    platform: t(platformKey),
+    type: t(typeKey)
+  })
+})
+
+const ccSwitchCurrentTargetLabel = computed(() => {
+  switch (clientImportGuideKey.value?.group?.platform || 'anthropic') {
+    case 'openai':
+      return t('keys.clientGuide.ccswitch.targetNotice.targets.openai')
+    case 'gemini':
+      return t('keys.clientGuide.ccswitch.targetNotice.targets.gemini')
+    default:
+      return t('keys.clientGuide.ccswitch.targetNotice.targets.claude')
+  }
+})
+
+const ccSwitchCurrentAppsLabel = computed(() => {
+  switch (clientImportGuideKey.value?.group?.platform || 'anthropic') {
+    case 'openai':
+      return t('keys.clientGuide.ccswitch.usageNotice.apps.openai')
+    case 'gemini':
+      return t('keys.clientGuide.ccswitch.usageNotice.apps.gemini')
+    case 'antigravity':
+      return t('keys.clientGuide.ccswitch.usageNotice.apps.antigravity')
+    default:
+      return t('keys.clientGuide.ccswitch.usageNotice.apps.claude')
+  }
+})
+
+const clientImportGuideOtherMode = computed<UsageGuideMode>(() => {
+  return clientImportGuideMode.value === 'ccswitch' ? 'cherry' : 'ccswitch'
+})
+
+const clientImportGuideOtherActionKey = computed(() => {
+  return clientImportGuideOtherMode.value === 'ccswitch'
+    ? 'keys.clientGuide.addCcswitch'
+    : 'keys.clientGuide.addCherry'
+})
+
+const clientImportGuideTitleKey = computed(() => {
+  return clientImportGuideMode.value === 'ccswitch'
+    ? 'keys.clientGuide.ccswitch.title'
+    : 'keys.clientGuide.cherry.title'
+})
+
+const clientImportGuideBodyKey = computed(() => {
+  return clientImportGuideMode.value === 'ccswitch'
+    ? 'keys.clientGuide.ccswitch.body'
+    : 'keys.clientGuide.cherry.body'
+})
+
 const setGroupButtonRef = (keyId: number, el: Element | ComponentPublicInstance | null) => {
   if (el instanceof HTMLElement) {
     groupButtonRefs.value.set(keyId, el)
@@ -1168,7 +1609,7 @@ const setGroupButtonRef = (keyId: number, el: Element | ComponentPublicInstance 
   }
 }
 
-const formData = ref({
+const emptyFormData = () => ({
   name: '',
   group_id: null as number | null,
   status: 'active' as 'active' | 'inactive',
@@ -1189,6 +1630,8 @@ const formData = ref({
   expiration_preset: '30' as '7' | '30' | '90' | 'custom',
   expiration_date: ''
 })
+
+const formData = ref(emptyFormData())
 
 // 自定义Key验证
 const customKeyError = computed(() => {
@@ -1369,6 +1812,121 @@ const closeUseKeyModal = () => {
   selectedKey.value = null
 }
 
+const openManualGuideConfig = (key: ApiKey) => {
+  clearCurrentUsageGuide()
+  openUseKeyModal(key)
+}
+
+const openCreateModal = (presetMode: UsageGuideMode | null = null) => {
+  selectedKey.value = null
+  showEditModal.value = false
+  formData.value = emptyFormData()
+  if (presetMode) {
+    guideMode.value = presetMode
+    formData.value.name = getUsageGuideDefaultKeyName(presetMode)
+    guideCreateStep.value = 'group'
+  } else {
+    guideCreateStep.value = 'name'
+  }
+  showCreateModal.value = true
+}
+
+const applyGuideQuery = () => {
+  const mode = currentGuideMode.value
+  if (!mode || route.query.action !== 'create') return
+
+  guideMode.value = mode
+  if (route.query.action === 'create' && !showCreateModal.value && !showEditModal.value) {
+    openCreateModal(mode)
+  }
+}
+
+const isGuideImportHighlight = (row: ApiKey, mode: UsageGuideMode) => {
+  return guideMode.value === mode && guideHighlightKeyId.value === row.id
+}
+
+const setGuideCreateStep = (step: 'name' | 'group' | 'submit') => {
+  if (!showGuideCreatePanel.value) return
+  guideCreateStep.value = step
+}
+
+const guideCreateFieldClass = (step: 'name' | 'group') => {
+  return showGuideCreatePanel.value && guideCreateStep.value === step
+    ? 'rounded-xl bg-primary-50/70 p-3 ring-2 ring-primary-300 dark:bg-primary-900/20 dark:ring-primary-700'
+    : ''
+}
+
+const markCurrentUsageGuideSeen = () => {
+  if (!authStore.user) return
+  markUsageGuideSeen(authStore.user.id)
+  window.dispatchEvent(new CustomEvent('usage-guide:seen'))
+}
+
+const clearGuideQueryFromUrl = () => {
+  if (typeof window === 'undefined') return
+  const url = new URL(window.location.href)
+  if (!url.searchParams.has('guide') && !url.searchParams.has('action')) return
+  url.searchParams.delete('guide')
+  url.searchParams.delete('action')
+  window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+}
+
+const clearCurrentUsageGuide = () => {
+  markCurrentUsageGuideSeen()
+  guideMode.value = null
+  guideHighlightKeyId.value = null
+  guideCreateStep.value = 'name'
+  clearGuideQueryFromUrl()
+  closeModals()
+}
+
+const openClientImportGuide = (mode: UsageGuideMode, key?: ApiKey) => {
+  clientImportGuideStepIndex.value = 0
+  clientImportGuideMode.value = mode
+  clientImportGuideKey.value = key || null
+}
+
+const closeClientImportGuide = () => {
+  clientImportGuideMode.value = null
+  clientImportGuideStepIndex.value = 0
+  clientImportGuideKey.value = null
+}
+
+const completeClientImportGuide = () => {
+  finishClientImportGuide()
+}
+
+const finishClientImportGuide = () => {
+  clearCurrentUsageGuide()
+  closeClientImportGuide()
+}
+
+const addOtherClientGuide = () => {
+  const mode = clientImportGuideOtherMode.value
+  closeClientImportGuide()
+  guideHighlightKeyId.value = null
+  window.dispatchEvent(new CustomEvent('usage-guide:open', { detail: { mode } }))
+}
+
+const previousClientImportGuideStep = () => {
+  clientImportGuideStepIndex.value = Math.max(0, clientImportGuideStepIndex.value - 1)
+}
+
+const nextClientImportGuideStep = () => {
+  if (isClientImportGuideLastStep.value) return
+  clientImportGuideStepIndex.value += 1
+}
+
+const scrollHighlightedGuideImportIntoView = async () => {
+  await nextTick()
+  const mode = guideMode.value
+  if (!mode) return
+  const target = document.querySelector(`[data-guide-import="${mode}"]`)
+  if (target instanceof HTMLElement) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' })
+  }
+}
+
 const handlePageChange = (page: number) => {
   pagination.value.page = page
   loadApiKeys()
@@ -1488,6 +2046,7 @@ const confirmDelete = (key: ApiKey) => {
 const handleSubmit = async () => {
   // Validate group_id is required
   if (formData.value.group_id === null) {
+    setGuideCreateStep('group')
     appStore.showError(t('keys.groupRequired'))
     return
   }
@@ -1557,7 +2116,7 @@ const handleSubmit = async () => {
       appStore.showSuccess(t('keys.keyUpdatedSuccess'))
     } else {
       const customKey = formData.value.use_custom_key ? formData.value.custom_key : undefined
-      await keysAPI.create(
+      const createdKey = await keysAPI.create(
         formData.value.name,
         formData.value.group_id,
         customKey,
@@ -1568,13 +2127,24 @@ const handleSubmit = async () => {
         rateLimitData
       )
       appStore.showSuccess(t('keys.keyCreatedSuccess'))
+      if (guideMode.value) {
+        guideHighlightKeyId.value = createdKey.id
+        filterSearch.value = ''
+        filterStatus.value = ''
+        filterGroupId.value = ''
+        pagination.value.page = 1
+        sortState.value = { sort_by: 'created_at', sort_order: 'desc' }
+      }
       // Only advance tour if active, on submit step, and creation succeeded
       if (onboardingStore.isCurrentStep('[data-tour="key-form-submit"]')) {
         onboardingStore.nextStep(500)
       }
     }
     closeModals()
-    loadApiKeys()
+    await loadApiKeys()
+    if (guideHighlightKeyId.value) {
+      await scrollHighlightedGuideImportIntoView()
+    }
   } catch (error: any) {
     const errorMsg = error.response?.data?.detail || t('keys.failedToSave')
     appStore.showError(errorMsg)
@@ -1608,25 +2178,7 @@ const closeModals = () => {
   showCreateModal.value = false
   showEditModal.value = false
   selectedKey.value = null
-  formData.value = {
-    name: '',
-    group_id: null,
-    status: 'active',
-    use_custom_key: false,
-    custom_key: '',
-    enable_ip_restriction: false,
-    ip_whitelist: '',
-    ip_blacklist: '',
-    enable_quota: false,
-    quota: null,
-    enable_rate_limit: false,
-    rate_limit_5h: null,
-    rate_limit_1d: null,
-    rate_limit_7d: null,
-    enable_expiration: false,
-    expiration_preset: '30',
-    expiration_date: ''
-  }
+  formData.value = emptyFormData()
 }
 
 // Show reset quota confirmation dialog
@@ -1690,6 +2242,42 @@ const resetRateLimitUsage = async () => {
   }
 }
 
+const providerSiteName = computed(() => {
+  return (publicSettings.value?.site_name || 'sub2api').trim() || 'sub2api'
+})
+
+const getImportProviderName = (row: ApiKey) => {
+  return buildImportProviderName(providerSiteName.value, row.name)
+}
+
+const getApiBaseUrl = () => publicSettings.value?.api_base_url || window.location.origin
+
+const checkProtocolFallback = (messageKey: string) => {
+  setTimeout(() => {
+    if (document.hasFocus()) {
+      appStore.showError(t(messageKey))
+    }
+  }, 100)
+}
+
+const importToCherryStudio = (row: ApiKey) => {
+  const deeplink = buildCherryStudioImportDeeplink({
+    baseUrl: getApiBaseUrl(),
+    providerName: getImportProviderName(row),
+    providerId: 'sub2api',
+    apiKey: row.key
+  })
+
+  try {
+    guideHighlightKeyId.value = row.id
+    openClientImportGuide('cherry', row)
+    window.open(deeplink, '_self')
+    checkProtocolFallback('keys.cherryStudioNotInstalled')
+  } catch (error) {
+    appStore.showError(t('keys.cherryStudioNotInstalled'))
+  }
+}
+
 const importToCcswitch = (row: ApiKey) => {
   const platform = row.group?.platform || 'anthropic'
 
@@ -1705,7 +2293,7 @@ const importToCcswitch = (row: ApiKey) => {
 }
 
 const executeCcsImport = (row: ApiKey, clientType: CcSwitchClientType) => {
-  const baseUrl = publicSettings.value?.api_base_url || window.location.origin
+  const baseUrl = getApiBaseUrl()
   const platform = row.group?.platform || 'anthropic'
 
   const usageScript = `({
@@ -1724,26 +2312,20 @@ const executeCcsImport = (row: ApiKey, clientType: CcSwitchClientType) => {
       };
     }
   })`
-  const providerName = (publicSettings.value?.site_name || 'sub2api').trim() || 'sub2api'
   const deeplink = buildCcSwitchImportDeeplink({
     baseUrl,
     platform,
     clientType,
-    providerName,
+    providerName: getImportProviderName(row),
     apiKey: row.key,
     usageScript
   })
 
   try {
+    guideHighlightKeyId.value = row.id
+    openClientImportGuide('ccswitch', row)
     window.open(deeplink, '_self')
-
-    // Check if the protocol handler worked by detecting if we're still focused
-    setTimeout(() => {
-      if (document.hasFocus()) {
-        // Still focused means the protocol handler likely failed
-        appStore.showError(t('keys.ccSwitchNotInstalled'))
-      }
-    }, 100)
+    checkProtocolFallback('keys.ccSwitchNotInstalled')
   } catch (error) {
     appStore.showError(t('keys.ccSwitchNotInstalled'))
   }
@@ -1779,12 +2361,60 @@ onMounted(() => {
   loadGroups()
   loadUserGroupRates()
   loadPublicSettings()
+  applyGuideQuery()
   document.addEventListener('click', closeGroupSelector)
   resetTimer = setInterval(() => { now.value = new Date() }, 60000)
 })
+
+watch(
+  () => [route.query.guide, route.query.action],
+  () => {
+    applyGuideQuery()
+  }
+)
+
+watch(
+  () => guideHighlightKeyId.value,
+  () => {
+    if (guideHighlightKeyId.value) {
+      scrollHighlightedGuideImportIntoView()
+    }
+  }
+)
+
+watch(
+  () => formData.value.name,
+  (name) => {
+    if (showGuideCreatePanel.value && guideCreateStep.value === 'name' && name.trim()) {
+      guideCreateStep.value = 'group'
+    }
+  }
+)
+
+watch(
+  () => formData.value.group_id,
+  (groupId) => {
+    if (showGuideCreatePanel.value && groupId !== null) {
+      guideCreateStep.value = 'submit'
+    }
+  }
+)
 
 onUnmounted(() => {
   document.removeEventListener('click', closeGroupSelector)
   if (resetTimer) clearInterval(resetTimer)
 })
 </script>
+
+<style scoped>
+.client-guide-enter-active,
+.client-guide-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.client-guide-enter-from,
+.client-guide-leave-to {
+  opacity: 0;
+  transform: scale(0.98);
+}
+</style>

@@ -1,0 +1,28 @@
+<svg width="960" height="560" viewBox="0 0 960 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="560" rx="28" fill="#F8FAFC"/>
+  <rect x="110" y="52" width="740" height="456" rx="18" fill="white" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="146" y="112" fill="#111827" font-family="Arial, sans-serif" font-size="28" font-weight="700">为 New API 添加 API 密钥</text>
+  <path d="M806 88 L834 116 M834 88 L806 116" stroke="#8B8F98" stroke-width="3" stroke-linecap="round"/>
+  <rect x="146" y="152" width="668" height="208" rx="14" fill="white" stroke="#E5E7EB"/>
+  <rect x="146" y="152" width="238" height="52" fill="#F9FAFB"/>
+  <rect x="146" y="204" width="238" height="52" fill="#F9FAFB"/>
+  <rect x="146" y="256" width="238" height="52" fill="#F9FAFB"/>
+  <rect x="146" y="308" width="238" height="52" fill="#F9FAFB"/>
+  <path d="M384 152 V360" stroke="#E5E7EB"/>
+  <path d="M146 204 H814 M146 256 H814 M146 308 H814" stroke="#E5E7EB"/>
+  <text x="178" y="188" fill="#6B7280" font-family="Arial, sans-serif" font-size="22">服务商名称</text>
+  <text x="178" y="240" fill="#6B7280" font-family="Arial, sans-serif" font-size="22">服务商 ID</text>
+  <text x="178" y="292" fill="#6B7280" font-family="Arial, sans-serif" font-size="22">基础 URL</text>
+  <text x="178" y="344" fill="#6B7280" font-family="Arial, sans-serif" font-size="22">API 密钥</text>
+  <text x="420" y="188" fill="#111827" font-family="Arial, sans-serif" font-size="22" font-weight="700">New API</text>
+  <text x="420" y="240" fill="#111827" font-family="Arial, sans-serif" font-size="22" font-weight="700">new-api</text>
+  <rect x="420" y="276" width="230" height="18" rx="9" fill="#D1D5DB"/>
+  <text x="420" y="344" fill="#111827" font-family="Arial, sans-serif" font-size="22">sk-****LjLWCaDV</text>
+  <text x="146" y="410" fill="#111827" font-family="Arial, sans-serif" font-size="24">是否要为 New API 添加 API 密钥？</text>
+  <path d="M686 400 C704 418 724 436 746 454" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+  <path d="M746 454 L718 445 L737 426 Z" fill="#EF4444"/>
+  <rect x="622" y="432" width="82" height="52" rx="12" fill="white" stroke="#E5E7EB"/>
+  <text x="643" y="466" fill="#111827" font-family="Arial, sans-serif" font-size="22">取消</text>
+  <rect x="720" y="432" width="92" height="52" rx="12" fill="#10B981"/>
+  <text x="745" y="466" fill="white" font-family="Arial, sans-serif" font-size="22" font-weight="700">添加</text>
+</svg>

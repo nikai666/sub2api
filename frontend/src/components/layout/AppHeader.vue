@@ -26,6 +26,29 @@
         <!-- Announcement Bell -->
         <AnnouncementBell v-if="user" />
 
+        <!-- Usage Guide -->
+        <button
+          v-if="showUsageGuideButton"
+          data-usage-guide-entry
+          type="button"
+          class="relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-dark-400 dark:hover:bg-dark-800 dark:hover:text-white"
+          :class="[
+            usageGuideUnseen
+              ? 'bg-primary-50 text-primary-700 ring-1 ring-primary-100 dark:bg-primary-900/25 dark:text-primary-300 dark:ring-primary-900/40'
+              : '',
+            usageGuideEntryBumping ? 'usage-guide-entry-bump' : ''
+          ]"
+          :title="t('usageGuide.entry')"
+          @click="openUsageGuide"
+        >
+          <Icon name="book" size="sm" />
+          <span class="hidden sm:inline">{{ t('usageGuide.entry') }}</span>
+          <span
+            v-if="usageGuideUnseen"
+            class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-primary-500 ring-2 ring-white dark:ring-dark-900"
+          ></span>
+        </button>
+
         <!-- Docs Link -->
         <a
           v-if="docUrl"
@@ -222,6 +245,7 @@ import LocaleSwitcher from '@/components/common/LocaleSwitcher.vue'
 import SubscriptionProgressMini from '@/components/common/SubscriptionProgressMini.vue'
 import AnnouncementBell from '@/components/common/AnnouncementBell.vue'
 import Icon from '@/components/icons/Icon.vue'
+import { hasSeenUsageGuide } from '@/utils/usageGuide'
 
 const router = useRouter()
 const route = useRoute()
@@ -234,9 +258,17 @@ const onboardingStore = useOnboardingStore()
 const user = computed(() => authStore.user)
 const dropdownOpen = ref(false)
 const dropdownRef = ref<HTMLElement | null>(null)
+const usageGuideSeenRevision = ref(0)
+const usageGuideEntryBumping = ref(false)
+let usageGuideEntryBumpTimer: number | null = null
 const contactInfo = computed(() => appStore.contactInfo)
 const docUrl = computed(() => appStore.docUrl)
 const avatarUrl = computed(() => user.value?.avatar_url?.trim() || '')
+const showUsageGuideButton = computed(() => !!user.value && user.value.role !== 'admin')
+const usageGuideUnseen = computed(() => {
+  usageGuideSeenRevision.value
+  return !!user.value && user.value.role !== 'admin' && !hasSeenUsageGuide(user.value.id)
+})
 
 // 只在标准模式的管理员下显示新手引导按钮
 const showOnboardingButton = computed(() => {
@@ -314,6 +346,28 @@ function handleReplayGuide() {
   onboardingStore.replay()
 }
 
+function openUsageGuide() {
+  window.dispatchEvent(new CustomEvent('usage-guide:open'))
+}
+
+function handleUsageGuideSeen() {
+  usageGuideSeenRevision.value += 1
+}
+
+function handleUsageGuideEntryBump() {
+  usageGuideEntryBumping.value = false
+  if (usageGuideEntryBumpTimer) {
+    window.clearTimeout(usageGuideEntryBumpTimer)
+  }
+  window.requestAnimationFrame(() => {
+    usageGuideEntryBumping.value = true
+    usageGuideEntryBumpTimer = window.setTimeout(() => {
+      usageGuideEntryBumping.value = false
+      usageGuideEntryBumpTimer = null
+    }, 620)
+  })
+}
+
 function handleClickOutside(event: MouseEvent) {
   if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
     closeDropdown()
@@ -322,10 +376,17 @@ function handleClickOutside(event: MouseEvent) {
 
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
+  window.addEventListener('usage-guide:seen', handleUsageGuideSeen)
+  window.addEventListener('usage-guide:entry-bump', handleUsageGuideEntryBump)
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('click', handleClickOutside)
+  window.removeEventListener('usage-guide:seen', handleUsageGuideSeen)
+  window.removeEventListener('usage-guide:entry-bump', handleUsageGuideEntryBump)
+  if (usageGuideEntryBumpTimer) {
+    window.clearTimeout(usageGuideEntryBumpTimer)
+  }
 })
 </script>
 
@@ -339,5 +400,24 @@ onBeforeUnmount(() => {
 .dropdown-leave-to {
   opacity: 0;
   transform: scale(0.95) translateY(-4px);
+}
+
+.usage-guide-entry-bump {
+  animation: usage-guide-entry-bump 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes usage-guide-entry-bump {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
+  35% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 8px rgba(13, 148, 136, 0.14);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
 }
 </style>

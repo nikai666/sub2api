@@ -10,6 +10,96 @@ export default {
     login: 'Login',
     getStarted: 'Get Started',
     goToDashboard: 'Go to Dashboard',
+    hero: {
+      eyebrow: 'API relay + one-click client import',
+      titlePrefix: 'Connect AI models in',
+      titleHighlight: 'one step',
+      description: '{siteName} keeps API keys, guides, client imports, and usage management in one place so new users can quickly connect Cherry Studio, CC Switch, Codex, and other tools.',
+      primaryGuest: 'Sign up for free',
+      primaryAuthed: 'Create an API Key',
+      secondary: 'View the guide',
+      usageQuery: 'Query key usage'
+    },
+    metrics: {
+      importValue: '1-Click',
+      importLabel: 'Client import',
+      guideValue: 'Step by Step',
+      guideLabel: 'Built-in onboarding',
+      offerValue: 'Promo',
+      offerLabel: 'Codes and campaigns'
+    },
+    importPanel: {
+      eyebrow: 'Quick Import',
+      title: 'Create a key, then import',
+      ready: 'Ready to import',
+      cherryScene: 'Chat client',
+      cherryDescription: 'Best for daily chat, knowledge work, and model switching. Import directly after creating a key.',
+      ccScene: 'Coding tools',
+      ccDescription: 'Best for Codex, Claude Code, Gemini CLI, OpenCode, and unified developer workflows.',
+      offerTitle: 'Easier for beginners',
+      offerDescription: 'Downloads, key creation, import, model fetching, promo codes, and campaign entries are all guided step by step.'
+    },
+    highlights: {
+      import: {
+        title: 'One-click client import',
+        description: 'Cherry Studio and CC Switch deep links reduce Base URL and API Key copy-paste mistakes.'
+      },
+      guide: {
+        title: 'Detailed onboarding',
+        description: 'First-time users get step-by-step guidance for downloading, creating keys, importing, and adding models.'
+      },
+      price: {
+        title: 'Transparent pricing',
+        description: 'Usage-based billing with clear group multipliers and quotas for individuals and teams.'
+      },
+      offer: {
+        title: 'More promotions',
+        description: 'Promo codes, redeem codes, subscription plans, and campaign entry points help drive new user benefits.'
+      }
+    },
+    workflow: {
+      badge: 'Three-step setup',
+      title: 'No complex configuration required',
+      description: 'The homepage explains the value. After login, the usage guide walks users through download, key creation, client import, and model selection.',
+      button: 'Start setup',
+      steps: {
+        download: {
+          title: 'Download a client',
+          description: 'Recommend Cherry Studio for chat users and CC Switch for coding users, with OS-specific download guidance.'
+        },
+        key: {
+          title: 'Create an API Key',
+          description: 'A key is the access credential. Users can choose groups and quotas, and understand that higher multipliers cost more.'
+        },
+        import: {
+          title: 'Import and use',
+          description: 'After creating a key, open the matching client by deep link, then fetch models or restart tools as guided.'
+        }
+      }
+    },
+    clients: {
+      eyebrow: 'Client Ready',
+      title: 'Choose by usage scenario',
+      description: 'Users do not need to understand API details first. Split them by chat and coding scenarios, then show the matching client and import guide.',
+      cherry: {
+        subtitle: 'For chat and multi-model workflows',
+        points: {
+          chat: 'Great for chat, translation, writing, and knowledge-base Q&A.',
+          models: 'Fetch model lists after import and add commonly used models.',
+          import: 'One-click import of the current site API key lowers manual setup friction.'
+        },
+        action: 'Create Cherry Studio Key'
+      },
+      cc: {
+        subtitle: 'For Codex / Claude Code / Gemini CLI',
+        points: {
+          codex: 'Manage multiple coding client subscriptions in one tool for developer switching.',
+          routing: 'Resolve import targets by group for clearer OpenAI, Gemini, and Claude Code scenarios.',
+          import: 'Supports ccswitch:// one-click import, then restart the matching client as guided.'
+        },
+        action: 'Create CC Switch Key'
+      }
+    },
     // User-focused value proposition
     heroSubtitle: 'One Key, All AI Models',
     heroDescription: 'No need to manage multiple subscriptions. Access Claude, GPT, Gemini and more with a single API key',
@@ -104,6 +194,13 @@ export default {
       title: 'Ready to Get Started?',
       description: 'Sign up now and get free trial credits to experience seamless AI access',
       button: 'Sign Up Free'
+    },
+    finalCta: {
+      badge: 'Campaigns and promo codes can be configured in the platform',
+      title: 'Make it clear from the homepage: easier access and lower friction',
+      description: 'Highlight one-click client import, detailed guides, transparent billing, and promotions before users enter the dashboard.',
+      guestButton: 'Sign up and view guide',
+      authedButton: 'Create and import'
     },
     footer: {
       allRightsReserved: 'All rights reserved.'
@@ -674,6 +771,107 @@ export default {
     subscription: 'Sub'
   },
 
+  usageGuide: {
+    entry: 'Usage Guide',
+    title: 'Usage Guide',
+    subtitle: 'Create a credential and bind a client',
+    recommended: 'Recommended Tool',
+    openDownloadPage: 'Open Download Page',
+    installedContinue: 'Installed, Continue',
+    next: 'Next',
+    download: 'Download',
+    downloaded: 'Downloaded',
+    createKey: 'Create API Key',
+    downloadFirstHint: 'Install the client first, then create and import the credential.',
+    skip: 'Skip',
+    startNow: 'Start Setup',
+    systems: {
+      windows: 'Windows',
+      macos: 'macOS',
+      linux: 'Linux',
+      unknown: 'your system'
+    },
+    keyConceptTitle: 'API Key is your credential',
+    keyConceptBody:
+      'Clients use the API key to access this platform. The selected group controls available models and billing multiplier. A higher multiplier costs more for the same request.',
+    afterImportTitle: 'After Import',
+    tabs: {
+      chat: 'Chat Client',
+      chatShort: 'Chat',
+      coding: 'Coding Tools',
+      codingShort: 'Coding'
+    },
+    cherry: {
+      title: 'Start chatting with Cherry Studio',
+      description: 'Best for desktop chat, model switching, and daily conversations.',
+      product: 'Cherry Studio',
+      advantages: {
+        chat: 'Better for non-coding chat workflows without command-line setup.',
+        models: 'After import, fetch the model list and switch models directly on the home screen.'
+      },
+      afterImport:
+        'If your browser or system asks whether to open Cherry Studio, choose open. In Cherry Studio, click Add, fetch the model list, add the models you want, then switch models on the home screen.'
+    },
+    ccswitch: {
+      title: 'Configure coding clients with CC Switch',
+      description: 'Best for importing one platform credential into Codex, Claude Code, Gemini CLI, OpenCode, and similar coding tools without repeated manual setup.',
+      product: 'CC Switch',
+      advantages: {
+        unified: 'Import once and manage provider settings for multiple coding clients.',
+        clients: 'Covers common development tools such as Codex, Claude Code, Gemini CLI, and OpenCode.',
+        routing: 'Maps by selected group type: OpenAI to Codex, Gemini to Gemini, and others to Claude Code by default.',
+        fallback: 'If one-click import is unavailable, manual API URL and key configuration is still available.'
+      },
+      afterImport:
+        'The import follows the group platform: OpenAI imports as Codex, Gemini imports as Gemini, and other groups default to Claude Code. If one-click import is unavailable, use the manual config from Use Key.'
+    },
+    steps: {
+      introEyebrow: 'Choose a workflow',
+      downloadEyebrow: 'Install the client',
+      createKeyEyebrow: 'Create credential',
+      cherryIntroNav: 'Meet Cherry',
+      ccswitchIntroNav: 'Meet CC Switch',
+      introNavHint: 'Confirm the client first',
+      cherryDownloadNav: 'Open download page',
+      ccswitchDownloadNav: 'Open download page',
+      downloadNavHint: 'Choose the installer there',
+      createKeyNav: 'Create API Key',
+      createKeyNavHint: 'Return to import after creation',
+      cherryDownloadTitle: 'Open Cherry Studio downloads',
+      cherryDownloadBody:
+        'The download page provides installers for different systems. Choose the Windows, macOS, or Linux package for your computer, then come back here.',
+      ccswitchDownloadTitle: 'Open CC Switch Releases',
+      ccswitchDownloadBody:
+        'After opening the page, scroll down to Assets. Windows should use .msi, macOS should use .dmg, Ubuntu/Debian should use .deb, and other Linux users can choose .AppImage if unsure. Come back here after installing.',
+      githubNetworkHint: 'GitHub downloads may require a proxy/VPN in some networks. If it will not open, switch networks before downloading.',
+      ccswitchDetectedSystem: 'The browser likely detects {system}. In Assets, look for a filename containing {suffix}. If detection is wrong, choose manually for your real system.',
+      downloadPageHint: 'This button only opens the official download page; the browser cannot pick the correct installer with perfect accuracy.',
+      keyConceptTimed:
+        'An API key is the credential your client uses to access this platform. The group controls available models and billing multiplier; a higher multiplier costs more.',
+      downloadCherryTitle: 'Download Cherry Studio',
+      downloadCherryBody:
+        'Install Cherry Studio first. After the download, return here and click Downloaded before creating the API key for your client.',
+      downloadCcsTitle: 'Download CC Switch',
+      downloadCcsBody:
+        'Install CC Switch first. It manages provider settings for Codex, Claude Code, Gemini CLI, and OpenCode.',
+      createKeyTitle: 'Create an API key',
+      createKeyBody:
+        'The button opens the API Key page and pre-fills the name. Select the right group, then create the key.',
+      importCherryTitle: 'Import into Cherry Studio',
+      importCherryBody:
+        'After creation, the Import Cherry Studio button is highlighted. Click it to open Cherry Studio directly without an extra confirmation from this app.',
+      useCherryTitle: 'Fetch models and use it',
+      useCherryBody:
+        'In Cherry Studio, click Add, fetch the model list, add the models you need, then return to the home screen and switch models to chat.',
+      importCcsTitle: 'Import into CC Switch',
+      importCcsBody:
+        'After creation, click the highlighted Import to CC Switch button. If the admin hides one-click import, the page will guide you to manual config.',
+      useCcsTitle: 'Use it in your coding tool',
+      useCcsBody:
+        'After import, open the matching client and select the provider you added. Codex, Claude Code, Gemini CLI, or OpenCode will use this API key.'
+    }
+  },
+
   // API Keys
   keys: {
     title: 'API Keys',
@@ -701,7 +899,130 @@ export default {
     created: 'Created',
     copyToClipboard: 'Copy to clipboard',
     copied: 'Copied!',
-    importToCcSwitch: 'Import to CCS',
+    importToCcSwitch: 'Import to CC Switch',
+    importToCherryStudio: 'Import Cherry Studio',
+    manualConfig: 'Manual Config',
+    guide: {
+      dismiss: 'Got it',
+      stepCreate: 'Create API Key',
+      stepImport: 'Import Client',
+      create: {
+        name: {
+          title: 'Confirm this API key name',
+          body: 'The name is only for recognition later. It is pre-filled for the selected client, and you can rename it.'
+        },
+        group: {
+          title: 'Select the group to use',
+          body: 'The group controls available models and billing multiplier. A higher multiplier costs more, so beginners should choose a familiar group with a suitable rate.'
+        },
+        submit: {
+          title: 'Create the access credential',
+          body: 'After creation, the list will highlight the import button for the next step.'
+        }
+      },
+      import: {
+        cherry: {
+          title: 'Click Import Cherry Studio',
+          body: 'The page will try to open Cherry Studio. If the browser or system asks, choose open. Then click Add in Cherry Studio, fetch models, and choose the models you need.'
+        },
+        ccswitch: {
+          title: 'Click Import to CC Switch',
+          body: 'The import follows the group type: OpenAI imports as Codex, Gemini imports as Gemini, and other groups default to Claude Code.',
+          manualBody: 'One-click import is hidden by the admin. Click the highlighted Manual Config button and copy the API URL and key into your coding tool.'
+        }
+      }
+    },
+    clientGuide: {
+      afterImport: 'Client-side Steps',
+      later: 'Later',
+      done: 'Done',
+      previous: 'Previous',
+      next: 'Next',
+      progress: 'Step {current} / {total}',
+      addCherry: 'Add Cherry Studio too',
+      addCcswitch: 'Add CC Switch too',
+      cherry: {
+        title: 'Finish adding in Cherry Studio',
+        body: 'The page has tried to open Cherry Studio. Continue in the client dialog to finish binding.',
+        steps: {
+          open: {
+            title: 'Allow the browser to open Cherry Studio',
+            body: 'If the system asks whether to open Cherry Studio, click Open Cherry Studio. This is a system confirmation and the web page cannot skip it for you.'
+          },
+          add: {
+            title: 'Click Add in the Cherry Studio dialog',
+            body: 'Confirm the provider name, base URL, and API key, then click Add so Cherry Studio saves this platform credential.'
+          },
+          models: {
+            title: 'Fetch the model list first',
+            body: 'Open Model Service and click Fetch Model List. This only loads the models available from the current platform into Cherry Studio.'
+          },
+          addModel: {
+            title: 'Then add the models you want',
+            body: 'After the model list opens, click the plus button beside the model you want. Start with one common model and add more later if needed.'
+          },
+          use: {
+            title: 'Return home and switch models',
+            body: 'Return to the Cherry Studio home screen, switch to the newly added model in the top selector, and start chatting.'
+          }
+        }
+      },
+      ccswitch: {
+        title: 'Finish importing in CC Switch',
+        body: 'The page has tried to open CC Switch. Confirm the import there, then select the added service in your coding tool.',
+        steps: {
+          open: {
+            title: 'Allow the browser to open CC Switch',
+            body: 'If the system asks whether to open CC Switch, choose open. The import window carries the current API URL and key.'
+          },
+          confirm: {
+            title: 'Confirm the imported provider',
+            body: 'In the CC Switch add-provider screen, confirm the name, API URL, and key. Adjust the display name if needed, then save.'
+          },
+          enable: {
+            title: 'Enable the imported API',
+            body: 'After import, find the newly added provider in the CC Switch provider list and click the blue Enable button on the right. Coding tools will not use this API until it is enabled.'
+          },
+          select: {
+            title: 'Confirm this API import target',
+            body: 'CC Switch chooses the import target from this API key group. Check the highlighted result below, then restart the matching app.'
+          },
+          use: {
+            title: 'Restart the matching app before use',
+            body: 'After enabling it, restart the app shown in the previous step so the CC Switch config takes effect. Then select the imported provider in that client and start using it.'
+          }
+        },
+        targetNotice: {
+          eyebrow: 'Current import target',
+          body: 'This API is a {subscription} and will be imported to {target}.',
+          subscriptionFallback: 'current group subscription',
+          subscriptionLabel: '{platform} {type}',
+          standardType: 'standard subscription',
+          subscriptionType: 'monthly subscription',
+          platforms: {
+            anthropic: 'Claude',
+            openai: 'OpenAI',
+            gemini: 'Gemini',
+            antigravity: 'Antigravity'
+          },
+          targets: {
+            openai: 'Codex',
+            gemini: 'Gemini',
+            claude: 'Claude Code'
+          }
+        },
+        usageNotice: {
+          eyebrow: 'Where to use it',
+          body: 'After restart, you can use it in {apps}.',
+          apps: {
+            openai: 'Codex App and Codex CLI',
+            gemini: 'Gemini CLI',
+            claude: 'Claude Code',
+            antigravity: 'Claude Code or Gemini CLI'
+          }
+        }
+      }
+    },
     enable: 'Enable',
     disable: 'Disable',
     nameLabel: 'Name',
@@ -786,6 +1107,8 @@ export default {
     ipBlacklistPlaceholder: '1.2.3.4\n5.6.0.0/16',
     ipBlacklistHint: 'One IP or CIDR per line. These IPs will be blocked from using this key.',
     ipRestrictionEnabled: 'IP restriction enabled',
+    guideImportHint: 'API key created. Click the highlighted import button to bind your client.',
+    cherryStudioNotInstalled: 'Please confirm Cherry Studio is installed, or manually copy the API URL and key.',
     ccSwitchNotInstalled: 'CC-Switch is not installed or the protocol handler is not registered. Please install CC-Switch first or manually copy the API key.',
     ccsClientSelect: {
       title: 'Select Client',
@@ -5800,6 +6123,14 @@ export default {
         cancelRateLimitWindowModeFixed: 'Fixed',
         alipayForceQRCode: 'Force Alipay QR Code',
         alipayForceQRCodeHint: 'When enabled, mobile Alipay users always see a QR code instead of being redirected to the mobile payment page',
+        wechatMpFollowReward: 'Official Account Follow Reward',
+        wechatMpFollowRewardHint: 'When enabled, users can scan a QR code on the recharge page and receive a one-time USD balance reward after following the official account.',
+        wechatMpRewardAmount: 'Reward Amount (USD)',
+        wechatMpAppId: 'Official Account AppID',
+        wechatMpAppSecret: 'Official Account AppSecret',
+        wechatMpConfigHint: 'If left empty here, the reward uses the Official Account AppID/AppSecret from WeChat Connect. The system fetches access_token automatically; no server Token or callback URL is required.',
+        secretConfigured: 'Configured already, leave empty to keep unchanged',
+        secretKeepPlaceholder: 'Leave empty to keep the current secret',
         helpText: 'Help Text',
         helpImageUrl: 'Help Image URL',
         manageProviders: 'Manage Providers',
@@ -6840,6 +7171,24 @@ export default {
     stripeNotConfigured: 'Stripe is not configured',
     airwallexLoadFailed: 'Failed to load Airwallex payment component. Please refresh and try again.',
     airwallexMissingParams: 'Missing Airwallex payment parameters',
+    wechatMpReward: {
+      button: 'Follow official account for {amount}$ balance',
+      claimed: 'Followed / claimed',
+      title: 'Follow to claim balance',
+      description: 'Scan with WeChat and follow the official account. First-time followers receive {amount}$ balance automatically.',
+      scanHint: 'Scan with WeChat and complete the follow',
+      waiting: 'After following, wait a moment. The system will detect it and credit the balance automatically.',
+      success: 'Balance credited',
+      alreadyFollowed: 'This WeChat account has already followed the official account and cannot claim again.',
+      refresh: 'I followed, refresh status',
+      claim: 'I followed, claim balance',
+      notFollowedYet: 'Follow not detected yet. Please confirm you followed with the same WeChat account.',
+      loading: 'Generating your QR code...',
+      qrFailed: 'Failed to generate QR code. Please try again later.',
+      claimFailed: 'Failed to claim reward. Please try again later.',
+      notConfigured: 'Official account reward is not fully configured',
+      expiresAt: 'QR code expires at {time}',
+    },
     errors: {
       tooManyPending: 'Too many pending orders (max {max}). Please complete or cancel existing orders first.',
       cancelRateLimited: 'Too many cancellations. Please try again later.',
@@ -6870,6 +7219,13 @@ export default {
       PAYMENT_GATEWAY_ERROR: 'Payment method is unavailable.',
       NO_AVAILABLE_INSTANCE: 'No payment channel available right now.',
       PAYMENT_PROVIDER_MISCONFIGURED: 'Payment provider misconfigured. Please contact an administrator.',
+      WECHAT_MP_FOLLOW_REWARD_NOT_CONFIGURED: 'Official account reward is not fully configured.',
+      WECHAT_MP_FOLLOW_REWARD_ALREADY_CLAIMED: 'Official account follow reward has already been claimed.',
+      WECHAT_MP_FOLLOW_REWARD_ALREADY_FOLLOWED: 'This WeChat account has already followed and cannot claim again.',
+      WECHAT_MP_QRCODE_CREATE_FAILED: 'Failed to generate official account QR code.',
+      WECHAT_MP_ACCESS_TOKEN_FAILED: 'Failed to get official account access token.',
+      WECHAT_MP_OPENID_NOT_BOUND: 'This account is not bound to an Official Account openid. Sign in or bind inside WeChat first.',
+      WECHAT_MP_USERINFO_FAILED: 'Failed to query Official Account follow status. Check the AppID/AppSecret and API permissions.',
       WXPAY_CONFIG_MISSING_KEY: 'WeChat Pay config missing required key: {key}.',
       WXPAY_CONFIG_INVALID_KEY_LENGTH: 'WeChat Pay {key} length is invalid (expected {expected} bytes, got {actual}).',
       WXPAY_CONFIG_INVALID_KEY: 'WeChat Pay {key} is malformed. Make sure you copied the full PEM content.',
